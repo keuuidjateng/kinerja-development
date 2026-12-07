@@ -1,935 +1,2083 @@
 <!DOCTYPE html>
 <html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PLN UID Jawa Tengah — Analisis BPP</title>
-<!-- Kode Favicon -->
-<link rel="icon" type="image/png" href="../gambar/Logo PLN Favicon.png">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
-<style>
-:root{
-  --navy:#0B2E4F;--navy-d:#081E36;--navy-soft:#12406B;
-  --gold:#C9A227;--teal:#0E7C7B;--teal2:#159A98;
-  --grey:#6B7280;--lgrey:#E7E9EC;--bg:#FBFBFA;--card:#FFF;
-  --red:#B23A2E;--green:#1E7A4C;--line:#D7DBE1;--blue:#2877A8;--purple:#7656A6;
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{font-family:Arial,Helvetica,sans-serif;color:#20304A;background:var(--bg);line-height:1.5;font-size:14px}
-button,select{font-family:inherit}
-.wrap{max-width:1380px;margin:auto;padding:0 28px 70px}
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Internal · Biaya Pokok Penyediaan (Anaudited) · Strictly Private &amp; Confidential</title>
+    <!-- Kode Favicon -->
+    <link rel="icon" type="image/png" href="../gambar/Logo PLN Favicon.png">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
+    <style>
+      :root {
+        --navy: #0B2E4F;
+        --navy-d: #081E36;
+        --navy-soft: #12406B;
+        --gold: #C9A227;
+        --teal: #0E7C7B;
+        --teal2: #159A98;
+        --grey: #6B7280;
+        --lgrey: #E7E9EC;
+        --bg: #FBFBFA;
+        --card: #FFF;
+        --red: #B23A2E;
+        --green: #1E7A4C;
+        --line: #D7DBE1;
+        --blue: #2877A8;
+        --purple: #7656A6;
+        --text2: #41526B;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: Arial,Helvetica,sans-serif;
+        color: #20304A;
+        background: var(--bg);
+        line-height: 1.5;
+        font-size: 14px;
+      }
+      button, select {
+        font-family: inherit;
+      }
+      .wrap {
+        max-width: 1380px;
+        margin: auto;
+        padding: 0 28px 70px;
+      }
 
-/* HEADER */
-.hero{background:radial-gradient(circle at 80% 20%,rgba(21,154,152,.18),transparent 32%),linear-gradient(135deg,var(--navy-d),var(--navy) 60%,var(--navy-soft));color:#fff;padding:40px 0 34px}
-.hero-inner{max-width:1380px;margin:auto;padding:0 28px}
-.eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:11px;color:var(--gold);font-weight:700;margin-bottom:13px}
-.hero h1{font-family:Arial,serif;font-size:36px;margin:0 0 10px;line-height:1.2}
-.sub{font-size:14px;color:#CBD6E4;max-width:1000px;margin:0 0 20px}
-.metabar{display:flex;gap:30px;flex-wrap:wrap;border-top:1px solid #ffffff2e;padding-top:14px}
-.metabar div{font-size:11.5px;color:#B9C6D6}
-.metabar strong{display:block;color:#fff;font-family:Arial,serif;font-size:22px;font-weight:700;margin-top:4px;line-height:1.25}
+      /* HEADER */
+      .hero {
+        background: radial-gradient(circle at 80% 20%,rgba(21,154,152,.18),transparent 32%),linear-gradient(135deg,var(--navy-d),var(--navy) 60%,var(--navy-soft));
+        color: #fff;
+        padding: 40px 0 34px;
+      }
+      .hero-inner {
+        max-width: 1380px;
+        margin: auto;
+        padding: 0 28px;
+      }
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        font-size: 11px;
+        color: var(--gold);
+        font-weight: 700;
+        margin-bottom: 13px;
+      }
+      .hero h1 {
+        font-family: Arial,serif;
+        font-size: clamp(25px, 2.6vw + 8px, 36px);
+        margin: 0 0 10px;
+        line-height: 1.2;
+      }
+      .sub {
+        font-size: 14px;
+        color: #CBD6E4;
+        max-width: 1000px;
+        margin: 0 0 20px;
+      }
+      .metabar {
+        display: flex;
+        gap: 30px;
+        flex-wrap: wrap;
+        border-top: 1px solid #ffffff2e;
+        padding-top: 14px;
+      }
+      .metabar div {
+        font-size: 11.5px;
+        color: #B9C6D6;
+      }
+      .metabar strong {
+        display: block;
+        color: #fff;
+        font-family: Arial,serif;
+        font-size: clamp(17px, 0.9vw + 15px, 22px);
+        font-weight: 700;
+        margin-top: 4px;
+        line-height: 1.25;
+      }
 
-/* TABS */
-.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px #0000000b}
-.tabbar{max-width:1380px;margin:auto;padding:0 28px;display:flex;gap:3px;overflow-x:auto}
-.tab{border:0;background:transparent;padding:15px 18px;font-weight:700;color:#607086;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:7px}
-.tab svg{width:15px;height:15px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tab:hover{color:var(--navy-d);background:#D9E9F7}
-.tab.active{background:var(--navy);color:#fff;border-bottom-color:var(--gold)}
+      /* TABS */
+      .tabs {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 2px 8px #0000000b;
+      }
+      .tabbar {
+        max-width: 1380px;
+        margin: auto;
+        padding: 0 28px;
+        display: flex;
+        gap: 3px;
+        overflow-x: auto;
+      }
+      .tab {
+        border: 0;
+        background: transparent;
+        padding: 15px 18px;
+        font-weight: 700;
+        color: #607086;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .tab svg {
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .tab:hover {
+        color: var(--navy-d);
+        background: #D9E9F7;
+      }
+      .tab.active {
+        background: var(--navy);
+        color: #fff;
+        border-bottom-color: var(--gold);
+      }
 
-/* PANELS & SECTIONS */
-.panel{display:none}
-.panel.active{display:block}
-.section{padding:34px 0 5px}
-.section-title{font-family:Arial,serif;font-size:23px;color:var(--navy-d);margin:0 0 5px;display:flex;align-items:baseline;gap:11px}
-.num{color:var(--gold);font-size:14px}
-.rule{height:3px;width:55px;background:var(--gold);margin:12px 0 20px}
-.sub-title{font-family:Arial,serif;font-size:17px;color:var(--navy-d);margin:0 0 14px}
+      /* PANELS & SECTIONS */
+      .panel {
+        display: none;
+      }
+      .panel.active {
+        display: block;
+      }
+      .section {
+        padding: 34px 0 5px;
+      }
+      .section-title {
+        font-family: Arial,serif;
+        font-size: 23px;
+        color: var(--navy-d);
+        margin: 0 0 5px;
+        display: flex;
+        align-items: baseline;
+        gap: 11px;
+      }
+      .num {
+        color: var(--gold);
+        font-size: 14px;
+      }
+      .section-head {
+        margin-bottom: 20px;
+      }
+      .section-note {
+        font-size: 12px;
+        color: var(--grey);
+        margin-top: 2px;
+      }
+      .rule {
+        height: 3px;
+        width: 55px;
+        background: var(--gold);
+        margin: 12px 0 20px;
+      }
+      .sub-title {
+        font-family: Arial,serif;
+        font-size: 17px;
+        color: var(--navy-d);
+        margin: 0 0 14px;
+      }
 
-/* KPI */
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
-.card{background:#E8EEF5;border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:4px;padding:16px;min-height:132px;box-shadow:0 1px 4px rgba(11,46,79,.03)}
-.card.teal{background:#E3F1F0;border-top-color:var(--teal)}
-.card.gold{background:#F8F1DC;border-top-color:var(--gold)}
-.card.green{background:#E4F1EA;border-top-color:var(--green)}
-.label{text-transform:uppercase;letter-spacing:.8px;font-size:10.5px;color:var(--grey);font-weight:700}
-.value{font-family:Arial,serif;font-size:22px;font-weight:700;color:var(--navy-d);margin:7px 0}
-.delta{font-size:12px;font-weight:700}
-.pos{color:var(--green)}
-.neg{color:var(--red)}
-.neutral{color:var(--grey)}
-.small{font-size:11px;color:var(--grey)}
+      /* KPI */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(4,1fr);
+        gap: 14px;
+        margin: 20px 0;
+      }
+      .card {
+        background: #E8EEF5;
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--navy);
+        border-radius: 4px;
+        padding: 16px;
+        min-height: 132px;
+        box-shadow: 0 1px 4px rgba(11,46,79,.03);
+      }
+      .card.teal {
+        background: #E3F1F0;
+        border-top-color: var(--teal);
+      }
+      .card.gold {
+        background: #F8F1DC;
+        border-top-color: var(--gold);
+      }
+      .card.green {
+        background: #E4F1EA;
+        border-top-color: var(--green);
+      }
+      .card.st-ok {
+        background: #E4F1EA;
+        border-top-color: var(--green);
+      }
+      .card.st-warn {
+        background: #F8F1DC;
+        border-top-color: var(--gold);
+      }
+      .card.st-bad {
+        background: #F6E3E0;
+        border-top-color: var(--red);
+      }
+      .card-score {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 8px 0;
+      }
+      .card-score .value {
+        margin: 0;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .card-gauge {
+        width: 112px;
+        flex: 0 0 112px;
+        text-align: center;
+      }
+      .card-gauge svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .gauge-basis {
+        font-size: 9px;
+        color: var(--grey);
+        line-height: 1.3;
+        margin-top: 2px;
+      }
+      .label {
+        text-transform: uppercase;
+        letter-spacing: .8px;
+        font-size: 10.5px;
+        color: var(--grey);
+        font-weight: 700;
+      }
+      .value {
+        font-family: Arial,serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--navy-d);
+        margin: 7px 0;
+      }
+      .delta {
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .pos {
+        color: var(--green);
+      }
+      .neg {
+        color: var(--red);
+      }
+      .neutral {
+        color: var(--grey);
+      }
+      .small {
+        font-size: 11px;
+        color: var(--grey);
+      }
 
-/* GRID / BOX */
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.box{background:#fff;border:1px solid var(--line);border-radius:4px;padding:17px;margin:16px 0;box-shadow:0 1px 4px rgba(11,46,79,.025);min-width:0}
-.box h3{margin:0 0 12px;font-family:Arial,serif;color:var(--navy-d);font-size:17px}
-.box-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.box-head h3{margin:0}
-.chart{height:360px;position:relative}
-.chart.small-chart{height:320px}
-.chart.tall{height:460px}
-.chart.xtall{height:560px}
+      /* GRID / BOX */
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .box {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 17px;
+        margin: 16px 0;
+        box-shadow: 0 1px 4px rgba(11,46,79,.025);
+        min-width: 0;
+      }
+      .box h3 {
+        margin: 0 0 12px;
+        font-family: Arial,serif;
+        color: var(--navy-d);
+        font-size: 17px;
+      }
+      .box-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .box-head h3 {
+        margin: 0;
+      }
+      .chart {
+        height: 360px;
+        position: relative;
+      }
+      .chart.small-chart {
+        height: 320px;
+      }
+      .chart.tall {
+        height: 460px;
+      }
+      .chart.xtall {
+        height: 560px;
+      }
 
-/* TOOLBAR */
-.chart-toolbar{display:flex;align-items:center;gap:8px;margin:0 0 10px}
-.chart-toolbar label{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--grey);font-weight:700;white-space:nowrap}
-.chart-toolbar select{width:auto;min-width:200px;padding:7px 10px;font-size:12.5px;border:1px solid #CCD3DB;background:#fff;border-radius:4px;color:var(--navy-d)}
-.box-head .chart-toolbar{margin:0;margin-left:auto}
-.legend-row{font-size:11.5px;color:var(--grey);margin-top:10px}
+      /* 5 kategori (tahun) dibuat rapat seperti grafik Total Biaya: slot batang ±33,5px */
+      .chart.stk5 {
+        height: 226px;
+      }
 
-/* LEGEND KUSTOM (bisa dicoret) */
-.lg-custom{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 12px;font-size:11.5px;color:var(--navy-d)}
-.lg-custom button{border:0;background:transparent;padding:3px 5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--navy-d);border-radius:3px}
-.lg-custom button:hover{background:#EEF6F6}
-.lg-custom button .sw{width:10px;height:10px;border-radius:2px;display:inline-block;flex-shrink:0}
-.lg-custom button.off{color:#9AA5B1;text-decoration:line-through}
-.lg-custom button.off .sw{opacity:.3}
+      /* CHART TOOLBAR (dropdown Urutkan) */
+      .chart-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 10px;
+        justify-content: flex-start;
+      }
+      .chart-toolbar label {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--grey);
+        white-space: nowrap;
+      }
+      .chart-toolbar select {
+        width: auto;
+        min-width: 200px;
+        padding: 7px 10px;
+        font-size: 12.5px;
+        border: 1px solid #CCD3DB;
+        background: #fff;
+        border-radius: 4px;
+        color: var(--navy-d);
+      }
+      .box-head .chart-toolbar {
+        margin: 0;
+        margin-left: auto;
+      }
+      .ctrl-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 2px 0 10px;
+      }
+      .ctrl-row .chart-toolbar {
+        margin: 0;
+      }
+      .chart-note {
+        font-size: 11.5px;
+        color: var(--text2);
+        margin-top: 8px;
+      }
 
-/* TABLE */
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:4px}
-table{width:100%;border-collapse:collapse;font-size:12px;margin:0;min-width:760px}
-table.wide{min-width:1200px}
-th{background:var(--navy-d);color:#fff;text-align:right;padding:10px;white-space:nowrap;cursor:pointer;position:sticky;top:0;z-index:2}
-th:first-child,td:first-child{text-align:left}
-th:hover{background:var(--navy-soft)}
-th .sort-ic{display:inline-block;margin-left:6px;opacity:.5;font-size:10px}
-th.sort-asc .sort-ic,th.sort-desc .sort-ic{opacity:1;color:var(--gold)}
-td{padding:8px 9px;border-bottom:1px solid var(--lgrey);text-align:right;white-space:nowrap}
-tbody tr:nth-child(even){background:#F6F8FA}
-tbody tr:hover{background:#EEF6F6}
-tr.total td{font-weight:700;background:#EEF2F6;border-top:1.5px solid var(--navy)}
-.unit-name{font-weight:700;color:var(--navy-d)}
-.table-note{font-size:11px;color:var(--grey);margin-top:10px}
+      .legend-row {
+        font-size: 11.5px;
+        color: var(--grey);
+        margin-top: 10px;
+      }
 
-/* INSIGHTS */
-.insight-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:20px}
-.ins{background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:2px;padding:18px 20px}
-.ins.ok{border-left-color:var(--green)}
-.ins.warn{border-left-color:var(--gold)}
-.ins.danger{border-left-color:var(--red)}
-.ins-title{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--navy);margin-bottom:8px}
-.ins.ok .ins-title{color:var(--green)}
-.ins.warn .ins-title{color:#A87F12}
-.ins.danger .ins-title{color:var(--red)}
-.ins-text{font-size:14px;color:var(--navy-d);line-height:1.55}
+      /* LEGEND (klik untuk tampil/sembunyi) */
+      .leg-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        margin-left: auto;
+        gap: 2px;
+      }
+      .leg {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 16px;
+        font-size: 11.5px;
+        color: var(--text2);
+        justify-content: flex-end;
+      }
+      .leg span {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        user-select: none;
+        transition: opacity .2s;
+      }
+      .leg span.off {
+        text-decoration: line-through;
+        opacity: .4;
+      }
+      .leg i {
+        width: 11px;
+        height: 10px;
+        border-radius: 2px;
+        display: inline-block;
+      }
+      .leg i.dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #FFFFFF;
+        border: 2px solid;
+        box-sizing: border-box;
+      }
+      .leg-hint {
+        font-size: 10.5px;
+        font-style: italic;
+        color: var(--grey);
+      }
 
-/* CALLOUT */
-.callout{padding:15px 18px;background:#F4F0DF;border-left:4px solid var(--gold);border-radius:2px;margin:18px 0;color:#4A3E14}
-.callout.blue{background:#EAF1F8;border-left-color:var(--navy);color:#1E3350}
-.callout.teal{background:#E8F5F4;border-left-color:var(--teal);color:#164B4A}
-.callout.red{background:#FBEEEC;border-left-color:var(--red);color:#5C2119}
-.reco{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
-.reco-card{background:var(--navy-d);color:#fff;border-radius:4px;padding:18px}
-.reco-card .k{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--gold);font-weight:700}
-.reco-card p{font-size:12.5px;color:#DCE4EE;margin:8px 0 0}
+      /* TABLE */
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+        margin: 0;
+        min-width: 760px;
+      }
+      table.wide {
+        min-width: 1200px;
+      }
+      th {
+        background: var(--navy-d);
+        color: #fff;
+        text-align: right;
+        padding: 10px;
+        white-space: nowrap;
+        cursor: pointer;
+        position: sticky;
+        top: 0;
+        z-index: 2;
+      }
+      th:first-child, td:first-child {
+        text-align: left;
+      }
+      th:hover {
+        background: var(--navy-soft);
+      }
+      th .sort-ic {
+        display: inline-block;
+        margin-left: 6px;
+        opacity: .5;
+        font-size: 10px;
+      }
+      th.sort-asc .sort-ic, th.sort-desc .sort-ic {
+        opacity: 1;
+        color: var(--gold);
+      }
+      td {
+        padding: 8px 9px;
+        border-bottom: 1px solid var(--lgrey);
+        text-align: right;
+        white-space: nowrap;
+      }
+      td.txt {
+        white-space: normal;
+        text-align: left;
+        min-width: 280px;
+      }
+      tbody tr:nth-child(even) {
+        background: #F6F8FA;
+      }
+      tbody tr:hover {
+        background: #EEF6F6;
+      }
+      tr.total td {
+        font-weight: 700;
+        background: #EEF2F6;
+        border-top: 1.5px solid var(--navy);
+      }
+      .unit-name {
+        font-weight: 700;
+        color: var(--navy-d);
+      }
+      .table-note {
+        font-size: 11px;
+        color: var(--grey);
+        margin-top: 10px;
+      }
 
-/* FOOTER */
-.footer{background:var(--navy-d);color:#B9C6D6;padding:25px 0;font-size:11px}
-.footer .wrap{padding-bottom:0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+      /* INSIGHTS */
+      .insight-grid {
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+      .ins {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--navy);
+        border-radius: 2px;
+        padding: 18px 20px;
+      }
+      .ins.ok {
+        border-left-color: var(--green);
+      }
+      .ins.warn {
+        border-left-color: var(--gold);
+      }
+      .ins.danger {
+        border-left-color: var(--red);
+      }
+      .ins-title {
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: .1em;
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 8px;
+      }
+      .ins.ok .ins-title {
+        color: var(--green);
+      }
+      .ins.warn .ins-title {
+        color: #A87F12;
+      }
+      .ins.danger .ins-title {
+        color: var(--red);
+      }
+      .ins-text {
+        font-size: 14px;
+        color: var(--navy-d);
+        line-height: 1.55;
+      }
 
-/* RESPONSIVE */
-@media(max-width:1050px){
-  .cards{grid-template-columns:repeat(2,1fr)}
-  .reco{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:850px){
-  .grid,.insight-grid{grid-template-columns:1fr}
-  .hero h1{font-size:28px}
-  .chart{height:300px}
-  .chart.tall{height:380px}
-  .chart.xtall{height:460px}
-  .chart-toolbar select{min-width:160px}
-}
-@media(max-width:600px){
-  .wrap,.hero-inner,.tabbar{padding-left:15px;padding-right:15px}
-  .cards{grid-template-columns:1fr}
-  .reco{grid-template-columns:1fr}
-  .hero{padding-top:32px}
-  .hero h1{font-size:25px}
-  .section{padding-top:26px}
-  .metabar{gap:16px}
-  .metabar strong{font-size:20px}
-}
-@media print{
-  .tabs,.chart-toolbar{display:none}
-  .panel{display:block!important}
-  .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}
-</style>
-</head>
-<body>
+      /* CALLOUT */
+      .callout {
+        padding: 15px 18px;
+        background: #F4F0DF;
+        border-left: 4px solid var(--gold);
+        border-radius: 2px;
+        margin: 18px 0;
+        color: #4A3E14;
+      }
+      .callout.blue {
+        background: #EAF1F8;
+        border-left-color: var(--navy);
+        color: #1E3350;
+      }
+      .callout.teal {
+        background: #E8F5F4;
+        border-left-color: var(--teal);
+        color: #164B4A;
+      }
+      .callout.red {
+        background: #FBEEEC;
+        border-left-color: var(--red);
+        color: #5C2119;
+      }
+      .reco {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 14px;
+        margin: 18px 0;
+      }
+      .reco-card {
+        background: var(--navy-d);
+        color: #fff;
+        border-radius: 4px;
+        padding: 18px;
+      }
+      .reco-card .k {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--gold);
+        font-weight: 700;
+      }
+      .reco-card p {
+        font-size: 12.5px;
+        color: #DCE4EE;
+        margin: 8px 0 0;
+      }
 
-<header class="hero">
-  <div class="hero-inner">
-    <div class="eyebrow">Analisis Biaya Pokok Produksi (BPP) · Strictly Private &amp; Confidential</div>
-    <h1>Rincian &amp; Perbandingan BPP<br>PLN UID Jawa Tengah</h1>
-    <p class="sub">Unsur biaya operasi 2022–2026, BPP bulanan, dan biaya per unit. Seluruh grafik dan tabel diurutkan dari nilai terbesar ke terkecil, kecuali tren waktu yang tetap kronologis.</p>
-    <div class="metabar">
-      <div>BPP Full PSA 2026 (Gabungan)<strong>Rp 1.685/kWh</strong></div>
-      <div>BPP Non PSA 2026 (Gabungan)<strong>Rp 118,01/kWh</strong></div>
-      <div>Total Biaya Operasi Gabungan (Termasuk Beban Pinjaman)<strong>Rp 49,24 T</strong></div>
-      <div>Energi Gabungan<strong>29.217,89 GWh</strong></div>
-    </div>
-  </div>
-</header>
+      /* FOOTER */
+      .footer {
+        background: var(--navy-d);
+        color: #B9C6D6;
+        padding: 25px 0;
+        font-size: 11px;
+      }
+      .footer .wrap {
+        padding-bottom: 0;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
 
-<nav class="tabs">
-  <div class="tabbar">
-    <button class="tab active" data-tab="rincian"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Overview</button>
-    <button class="tab" data-tab="unit"><svg viewBox="0 0 24 24"><line x1="3" y1="3" x2="3" y2="21"/><line x1="3" y1="21" x2="21" y2="21"/><rect x="5" y="6" width="13" height="3" fill="currentColor" fill-opacity=".35"/><rect x="5" y="11" width="9" height="3" fill="currentColor" fill-opacity=".35"/><rect x="5" y="16" width="5" height="3" fill="currentColor" fill-opacity=".35"/></svg>BPP Per Unit</button>
-    <button class="tab" data-tab="insight"><svg viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Analisis &amp; Rekomendasi</button>
-  </div>
-</nav>
-
-<main class="wrap">
-
-<!-- ===================== 01 OVERVIEW (RINCIAN BPP) ===================== -->
-<section id="rincian" class="panel active">
-  <div class="section">
-    <h2 class="section-title"><span class="num">01</span>Unsur Biaya Operasi s.d Oktober Tahun 2022–2026 (Tanpa Beban Pinjaman)</h2>
-    <div class="rule"></div>
-
-    <div class="cards">
-      <div class="card"><div class="label">Total Unsur Biaya Operasi 2026</div><div class="value">Rp 48,81 T</div><div class="delta pos">+3,29% vs 2025</div><div class="small">Dari Rp 47,26 T pada 2025</div><div class="small">Tanpa Beban Pinjaman</div></div>
-      <div class="card teal"><div class="label">Pembelian TL (PTL) 2026</div><div class="value">Rp 45,97 T</div><div class="delta neutral">94,18% dari total unsur</div><div class="small">PSA, IP, dan IPP</div></div>
-      <div class="card gold"><div class="label">Penyusutan 2026</div><div class="value">Rp 1,02 T</div><div class="delta pos">-2,12% vs 2025</div><div class="small">Komponen terbesar kedua</div></div>
-      <div class="card green"><div class="label">BPP Full PSA Okt 2026</div><div class="value">Rp 1.685</div><div class="delta neg">+5,18% vs Okt 2025</div><div class="small">Rp per kWh (bulanan)</div></div>
-    </div>
-
-    <div class="grid">
-      <div class="box">
-        <h3>Tren Total Unsur Biaya Operasi (Rp Triliun) &amp; Porsi PTL (%)</h3>
-        <div class="chart"><canvas id="trendUnsurChart"></canvas></div>
-      </div>
-      <div class="box">
-        <div class="box-head">
-          <h3>Komposisi Unsur Biaya per Tahun (Rp Miliar)</h3>
-          <div class="chart-toolbar"><label for="unsurYear">Tahun</label>
-            <select id="unsurYear">
-              <option value="2026">2026</option>
-              <option value="2025">2025</option>
-              <option value="2024">2024</option>
-              <option value="2023">2023</option>
-              <option value="2022">2022</option>
-            </select></div>
+      /* RESPONSIVE */
+      @media (max-width:1050px) {
+        .cards {
+          grid-template-columns: repeat(2,1fr);
+        }
+        .reco {
+          grid-template-columns: repeat(2,1fr);
+        }
+      }
+      @media (max-width:850px) {
+        .grid, .insight-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero h1 {
+          font-size: 28px;
+        }
+        .metabar {
+          gap: 18px 24px;
+        }
+        .chart {
+          height: 300px;
+        }
+        .chart.tall {
+          height: 380px;
+        }
+        .chart.xtall {
+          height: 460px;
+        }
+        .chart.stk5 {
+          height: 198px;
+        }
+        .chart-toolbar select {
+          min-width: 160px;
+        }
+      }
+      @media (max-width:600px) {
+        .wrap, .hero-inner, .tabbar {
+          padding-left: 15px;
+          padding-right: 15px;
+        }
+        .cards {
+          grid-template-columns: 1fr;
+        }
+        .reco {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding-top: 32px;
+        }
+        .hero {
+          padding-bottom: 26px;
+        }
+        .hero h1 {
+          font-size: 25px;
+        }
+        .eyebrow {
+          letter-spacing: 1.6px;
+          font-size: 10.5px;
+          margin-bottom: 11px;
+        }
+        .sub {
+          font-size: 13px;
+          margin-bottom: 16px;
+        }
+        .section {
+          padding-top: 26px;
+        }
+        .metabar {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 14px 16px;
+          padding-top: 12px;
+        }
+        .metabar div {
+          font-size: 10.5px;
+          min-width: 0;
+        }
+        .metabar strong {
+          font-size: 17px;
+          overflow-wrap: anywhere;
+        }
+      }
+      @media (max-width:380px) {
+        .hero h1 {
+          font-size: 22px;
+        }
+        .metabar strong {
+          font-size: 15px;
+        }
+      }
+      @media print {
+        .tabs, .chart-toolbar {
+          display: none;
+        }
+        .panel {
+          display: block!important;
+        }
+        .hero {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">Laporan Internal · Biaya Pokok Penyediaan (Anaudited) · Strictly Private &amp; Confidential</div>
+        <h1>Biaya Pokok Penyediaan (BPP)</h1>
+        <p class="sub">
+          Dashboard interaktif monitoring biaya operasi 2022–2026, BPP bulanan, dan biaya per unit. Seluruh
+          grafik dan tabel diurutkan dari nilai terbesar ke terkecil, kecuali tren waktu yang tetap
+          kronologis.
+        </p>
+        <div class="metabar">
+          <div>BPP Full PSA 2026 (Gabungan)<strong>Rp1.685/kWh</strong></div>
+          <div>BPP Non PSA 2026 (Gabungan)<strong>Rp118,01/kWh</strong></div>
+          <div>Total Biaya Operasi Gabungan (Termasuk Beban Pinjaman)<strong>Rp49,24 T</strong></div>
+          <div>Energi Gabungan<strong>29.217,89 GWh</strong></div>
         </div>
-        <div class="chart"><canvas id="unsurChart"></canvas></div>
       </div>
-    </div>
-
-    <div class="grid">
-      <div class="box">
-        <h3>Pertumbuhan 2026 vs 2025 per Unsur (%)</h3>
-        <div class="chart small-chart"><canvas id="growthChart"></canvas></div>
-        <div class="legend-row"><span style="color:#B23A2E">■</span> Naik &nbsp; <span style="color:#159A98">■</span> Turun</div>
+    </header>
+    <nav class="tabs">
+      <div class="tabbar">
+        <button class="tab active" data-tab="rincian">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7"/>
+            <rect x="14" y="3" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/>
+          </svg>
+          Overview
+        </button>
+        <button class="tab" data-tab="unit">
+          <svg viewBox="0 0 24 24">
+            <line x1="3" y1="3" x2="3" y2="21"/>
+            <line x1="3" y1="21" x2="21" y2="21"/>
+            <rect x="5" y="6" width="13" height="3" fill="currentColor" fill-opacity=".35"/>
+            <rect x="5" y="11" width="9" height="3" fill="currentColor" fill-opacity=".35"/>
+            <rect x="5" y="16" width="5" height="3" fill="currentColor" fill-opacity=".35"/>
+          </svg>
+          BPP Per Unit
+        </button>
+        <button class="tab" data-tab="insight">
+          <svg viewBox="0 0 24 24">
+            <path d="M9 18h6"/>
+            <path d="M10 22h4"/>
+            <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>
+          </svg>
+          Analisis &amp; Rekomendasi
+        </button>
       </div>
-      <div class="box">
-        <h3>BPP Bulanan 2022–2026 (Rp/kWh)</h3>
-        <div class="chart small-chart"><canvas id="monthlyBppChart"></canvas></div>
-        <div class="legend-row">Nov–Des 2026 belum terisi. Tahun 2026 ditebalkan.</div>
-      </div>
-    </div>
-
-    <div class="grid">
-      <div class="callout red"><b>PTL Mendominasi Biaya.</b> Pembelian TL menyumbang 94,18% dari total unsur 2026. Pergerakan PTL menentukan arah BPP secara keseluruhan.</div>
-      <div class="callout teal"><b>Rekonsiliasi dengan Tab BPP Per Unit.</b> Total unsur 2026 (Rp 48,81 T) ditambah Beban Pinjaman (Rp 0,43 T) sama dengan Total Biaya Operasi gabungan (Rp 49,24 T).</div>
-    </div>
-
-    <div class="box">
-      <h3>Unsur Biaya Operasi (Rp Miliar &amp; % dari Total) (Tanpa Beban Pinjaman)</h3>
-      <div class="table-wrap"><table id="unsurTable" class="wide">
-        <thead><tr>
-          <th>Keterangan</th>
-          <th>2022 (Rp M)</th><th>%</th>
-          <th>2023 (Rp M)</th><th>%</th>
-          <th>2024 (Rp M)</th><th>%</th>
-          <th>2025 (Rp M)</th><th>%</th>
-          <th>2026 (Rp M)</th><th>%</th>
-          <th>Selisih 26–25 (Rp M)</th><th>% Selisih</th>
-        </tr></thead>
-        <tbody></tbody>
-        <tfoot id="unsurFoot"></tfoot>
-      </table></div>
-      <div class="table-note">Pembelian TL (PTL) adalah jumlah PSA, IP, dan IPP. Total unsur belum termasuk Beban Pinjaman. Klik judul kolom untuk mengurutkan ulang.</div>
-    </div>
-
-    <div class="box">
-      <h3>Pembelian TL (Rp Miliar &amp; % dari Total Unsur)</h3>
-      <div class="table-wrap"><table id="ptlTable" class="wide">
-        <thead><tr>
-          <th>Keterangan</th>
-          <th>2022 (Rp M)</th><th>%</th>
-          <th>2023 (Rp M)</th><th>%</th>
-          <th>2024 (Rp M)</th><th>%</th>
-          <th>2025 (Rp M)</th><th>%</th>
-          <th>2026 (Rp M)</th><th>%</th>
-          <th>Selisih 26–25 (Rp M)</th><th>% Selisih</th>
-        </tr></thead>
-        <tbody></tbody>
-      </table></div>
-    </div>
-
-    <div class="box">
-      <div class="box-head">
-        <h3>BPP Bulanan (Rp/kWh)</h3>
-      </div>
-      <div class="table-wrap"><table id="monthlyTable">
-        <thead><tr>
-          <th>Tahun</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>Mei</th><th>Jun</th>
-          <th>Jul</th><th>Agu</th><th>Sep</th><th>Okt</th><th>Nov</th><th>Des</th>
-        </tr></thead>
-        <tbody></tbody>
-      </table></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== 02 BPP PER UNIT ===================== -->
-<section id="unit" class="panel">
-  <div class="section">
-    <h2 class="section-title"><span class="num">02</span>BPP Per Unit — Total Biaya, Porsi, dan BPP 2026</h2>
-    <div class="rule"></div>
-
-    <div class="cards">
-      <div class="card"><div class="label">Total Biaya Operasi Gabungan</div><div class="value">Rp 49,24 T</div><div class="small">Termasuk Beban Pinjaman Rp 428,59 M</div></div>
-      <div class="card teal"><div class="label">Pembelian TL PSA</div><div class="value">Rp 45,79 T</div><div class="delta neutral">92,99% dari total biaya gabungan</div><div class="small">Komponen dominan</div></div>
-      <div class="card gold"><div class="label">BPP Full PSA Gabungan</div><div class="value">Rp 1.685</div><div class="small">Rp per kWh · energi 29.217,89 GWh</div></div>
-      <div class="card green"><div class="label">BPP Non PSA Gabungan</div><div class="value">Rp 118,01</div><div class="small">Rp per kWh · rentang unit Rp 65,41 – Rp 142,65</div></div>
-    </div>
-
-    <div class="box">
-      <div class="box-head">
-        <h3>Total Biaya (Rp Miliar)</h3>
-        <div class="chart-toolbar"><label for="bppTotSort">Urutkan Berdasarkan:</label>
-          <select id="bppTotSort"></select></div>
-      </div>
-      <div id="bppTotLegend" class="lg-custom"></div>
-      <div class="chart xtall"><canvas id="bppTotChart"></canvas></div>
-      <div class="legend-row">Urutan tumpukan mengikuti kolom Keterangan. Pemeliharaan dan Administrasi ditampilkan melalui komponen penyusunnya agar tidak terhitung dua kali. GABUNGAN tidak ditampilkan karena merupakan jumlah seluruh unit. Klik legenda untuk menampilkan atau menyembunyikan komponen.</div>
-    </div>
-
-    <div class="grid">
-      <div class="box">
-        <h3>Porsi Biaya Terhadap Total Biaya Operasi (%)</h3>
-        <div class="chart tall"><canvas id="bppPorsiChart"></canvas></div>
-      </div>
-      <div class="box">
-        <h3>Energi per Unit (GWh)</h3>
-        <div class="chart tall"><canvas id="unitKwhChart"></canvas></div>
-      </div>
-    </div>
-
-    <div class="grid">
-      <div class="box">
-        <div class="box-head">
-          <h3>BPP per Unit (Rp/kWh)</h3>
-          <div class="chart-toolbar"><label for="bppMetric">Metrik</label>
-            <select id="bppMetric">
-              <option value="bf">BPP Full PSA</option>
-              <option value="bn">BPP Non PSA</option>
-            </select></div>
+    </nav>
+    <main class="wrap">
+      <!-- ===================== 01 OVERVIEW ===================== -->
+      <section id="rincian" class="panel active">
+        <div class="section">
+          <h2 class="section-title">
+            <span class="num">01</span>Unsur Biaya Operasi s.d Oktober Tahun 2022–2026 (Tanpa Beban Pinjaman)
+          </h2>
+          <div class="rule"></div>
+          <div class="cards">
+            <div class="card" data-g="ov-uns">
+              <div class="label">Total Unsur Biaya Operasi 2026</div>
+              <div class="value">Rp48,81 T</div>
+              <div class="delta pos">+3,29% vs 2025</div>
+              <div class="small">Dari Rp47,26 T pada 2025</div>
+              <div class="small">Tanpa Beban Pinjaman</div>
+            </div>
+            <div class="card teal" data-g="ov-ptl">
+              <div class="label">Pembelian TL (PTL) 2026</div>
+              <div class="value">Rp45,97 T</div>
+              <div class="delta neutral">94,18% dari total unsur</div>
+              <div class="small">PSA, IP, dan IPP</div>
+            </div>
+            <div class="card gold" data-g="ov-peny">
+              <div class="label">Penyusutan 2026</div>
+              <div class="value">Rp1,02 T</div>
+              <div class="delta pos">-2,12% vs 2025</div>
+              <div class="small">Komponen terbesar kedua</div>
+            </div>
+            <div class="card green" data-g="ov-bppf">
+              <div class="label">BPP Full PSA Okt 2026</div>
+              <div class="value">Rp1.685</div>
+              <div class="delta neg">+5,18% vs Okt 2025</div>
+              <div class="small">Rp per kWh (bulanan)</div>
+            </div>
+          </div>
+          <div class="grid">
+            <div class="box">
+              <h3>Tren Total Unsur Biaya Operasi (Rp Triliun) &amp; Porsi PTL (%)</h3>
+              <div class="leg-wrap">
+                <div class="leg" id="trendLeg"></div>
+                <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+              </div>
+              <div class="chart">
+                <canvas id="trendUnsurChart"></canvas>
+              </div>
+            </div>
+            <div class="box">
+              <div class="box-head">
+                <h3>Komposisi Unsur Biaya per Tahun (Rp Miliar)</h3>
+                <div class="chart-toolbar">
+                  <label for="unsurYear">Tahun</label>
+                  <select id="unsurYear">
+                    <option value="2026">2026</option>
+                    <option value="2025">2025</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                  </select>
+                </div>
+              </div>
+              <div class="chart">
+                <canvas id="unsurChart"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="grid">
+            <div class="box">
+              <h3>Pertumbuhan 2026 vs 2025 per Unsur (%)</h3>
+              <div class="chart small-chart">
+                <canvas id="growthChart"></canvas>
+              </div>
+              <div class="legend-row">
+                <span style="color:#B23A2E">■</span> Naik &nbsp; <span style="color:#159A98">■</span> Turun
+              </div>
+            </div>
+            <div class="box">
+              <h3>BPP Bulanan 2022–2026 (Rp/kWh)</h3>
+              <div class="leg-wrap">
+                <div class="leg" id="monthlyBppLeg"></div>
+                <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+              </div>
+              <div class="chart" role="img" aria-label="Grafik BPP bulanan 2022 sampai 2026 dalam rupiah per kWh.">
+                <canvas id="monthlyBppChart"></canvas>
+              </div>
+              <div class="chart-note">Nov–Des 2026 belum terisi. Tahun 2026 ditebalkan.</div>
+            </div>
+          </div>
+          <div class="box">
+            <div class="box-head">
+              <h3>Unsur Biaya Operasi (Rp Miliar &amp; % dari Total) (Tanpa Beban Pinjaman)</h3>
+              <div class="chart-toolbar">
+                <label for="unsurStkSort">Urutkan berdasarkan:</label>
+                <select id="unsurStkSort"></select>
+              </div>
+            </div>
+            <div class="ctrl-row">
+              <div class="leg-wrap">
+                <div class="leg" id="unsurStkLeg"></div>
+                <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+              </div>
+            </div>
+            <div class="chart stk5">
+              <canvas id="unsurStkChart"></canvas>
+            </div>
+            <div class="legend-row">
+              Urutan tumpukan mengikuti kolom Keterangan. Pembelian TL (PTL) adalah jumlah PSA, IP, dan IPP.
+              Total unsur belum termasuk Beban Pinjaman. Angka di ujung batang adalah total unsur tahun
+              tersebut. Pop-up saat batang disorot menampilkan nilai per komponen dan persentase terhadap
+              total unsur tahun itu.
+            </div>
+          </div>
+          <div class="box">
+            <div class="box-head">
+              <h3>Pembelian TL (Rp Miliar &amp; % dari Total Unsur)</h3>
+              <div class="chart-toolbar">
+                <label for="ptlStkSort">Urutkan berdasarkan:</label>
+                <select id="ptlStkSort"></select>
+              </div>
+            </div>
+            <div class="ctrl-row">
+              <div class="leg-wrap">
+                <div class="leg" id="ptlStkLeg"></div>
+                <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+              </div>
+            </div>
+            <div class="chart stk5">
+              <canvas id="ptlStkChart"></canvas>
+            </div>
+            <div class="legend-row">
+              Angka di ujung batang adalah total Pembelian TL tahun tersebut. Pop-up saat batang disorot
+              menampilkan nilai per komponen, persentase terhadap total unsur tahun itu, dan total PTL beserta
+              porsinya terhadap total unsur.
+            </div>
+          </div>
+          <div class="box">
+            <h3>Pertumbuhan Biaya per Tahun</h3>
+            <div class="legend-row">
+              Nilai dan persentase lengkap tersedia pada tooltip grafik di atas. Tahun 2026 dibandingkan
+              dengan 2025 pada kartu skor.
+            </div>
+          </div>
         </div>
-        <div class="chart tall"><canvas id="bppUnitChart"></canvas></div>
-        <div class="legend-row"><span style="color:#C9A227">■</span> Di atas gabungan &nbsp; <span style="color:#159A98">■</span> Di bawah gabungan. KANTOR UID dan UP2D tidak memiliki energi (kWh), sehingga BPP tidak ditampilkan.</div>
+      </section>
+      <!-- ===================== 02 BPP PER UNIT ===================== -->
+      <section id="unit" class="panel">
+        <div class="section">
+          <h2 class="section-title"><span class="num">02</span>BPP Per Unit — Total Biaya, Porsi, dan BPP 2026</h2>
+          <div class="rule"></div>
+          <div class="cards">
+            <div class="card" data-g="un-tot">
+              <div class="label">Total Biaya Operasi Gabungan</div>
+              <div class="value">Rp49,24 T</div>
+              <div class="small">Termasuk Beban Pinjaman Rp428,59 M</div>
+            </div>
+            <div class="card teal" data-g="un-psa">
+              <div class="label">Pembelian TL PSA</div>
+              <div class="value">Rp45,79 T</div>
+              <div class="delta neutral">93,00% dari total biaya gabungan</div>
+              <div class="small">Komponen dominan</div>
+            </div>
+            <div class="card gold" data-g="un-bppf">
+              <div class="label">BPP Full PSA Gabungan</div>
+              <div class="value">Rp1.685</div>
+              <div class="small">Rp per kWh · energi 29.217,89 GWh</div>
+            </div>
+            <div class="card green" data-g="un-bppn">
+              <div class="label">BPP Non PSA Gabungan</div>
+              <div class="value">Rp118,01</div>
+              <div class="small">Rp per kWh · rentang unit Rp65,41 – Rp142,65</div>
+            </div>
+          </div>
+          <div class="box">
+            <div class="box-head">
+              <h3>Total Biaya (Rp Miliar)</h3>
+              <div class="chart-toolbar">
+                <label for="bppTotSort">Urutkan berdasarkan:</label>
+                <select id="bppTotSort"></select>
+              </div>
+            </div>
+            <div class="ctrl-row">
+              <div class="leg-wrap">
+                <div class="leg" id="bppTotLeg"></div>
+                <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+              </div>
+            </div>
+            <div class="chart xtall">
+              <canvas id="bppTotChart"></canvas>
+            </div>
+            <div class="legend-row">
+              Urutan tumpukan mengikuti kolom Keterangan. Pemeliharaan dan Administrasi ditampilkan melalui
+              komponen penyusunnya agar tidak terhitung dua kali. GABUNGAN tidak ditampilkan karena merupakan
+              jumlah seluruh unit. Sumbu dimulai dari nol; nilai negatif Pembelian TL IPP SKA (Rp-3,19 M)
+              tidak ditampilkan. Angka di ujung batang adalah total biaya unit; pop-up saat batang disorot
+              menampilkan nilai per komponen, porsi terhadap total unit, dan porsi total unit terhadap biaya
+              gabungan.
+            </div>
+          </div>
+          <div class="grid">
+            <div class="box">
+              <h3>Porsi Biaya Terhadap Total Biaya Operasi (%)</h3>
+              <div class="leg-wrap">
+                <div class="leg" id="bppPorsiLeg"></div>
+                <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+              </div>
+              <div class="chart tall">
+                <canvas id="bppPorsiChart"></canvas>
+              </div>
+            </div>
+            <div class="box">
+              <h3>Energi per Unit (GWh)</h3>
+              <div class="chart tall">
+                <canvas id="unitKwhChart"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="grid">
+            <div class="box">
+              <div class="box-head">
+                <h3>BPP per Unit (Rp/kWh)</h3>
+                <div class="chart-toolbar">
+                  <label for="bppMetric">Metrik</label>
+                  <select id="bppMetric">
+                    <option value="bf">BPP Full PSA</option>
+                    <option value="bn">BPP Non PSA</option>
+                  </select>
+                </div>
+              </div>
+              <div class="chart tall">
+                <canvas id="bppUnitChart"></canvas>
+              </div>
+              <div class="legend-row">
+                <span style="color:#C9A227">■</span> Di atas gabungan &nbsp;
+                <span style="color:#159A98">■</span> Di bawah gabungan. KANTOR UID dan UP2D tidak memiliki
+                energi (kWh), sehingga BPP tidak ditampilkan.
+              </div>
+            </div>
+            <div class="box">
+              <h3>Porsi Energi dan Porsi Biaya per Unit (%) terhadap Total Energi dan Total Biaya</h3>
+              <div class="leg-wrap">
+                <div class="leg" id="shareKwhLeg"></div>
+                <div class="leg-hint">(Klik legend untuk menampilkan atau menyembunyikan grafik)</div>
+              </div>
+              <div class="chart tall">
+                <canvas id="shareKwhChart"></canvas>
+              </div>
+              <div class="legend-row">
+                Unit dengan pangsa biaya lebih kecil daripada pangsa energi memiliki BPP di bawah gabungan,
+                dan sebaliknya.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ===================== 03 ANALISIS & REKOMENDASI ===================== -->
+      <section id="insight" class="panel">
+        <div class="section">
+          <div class="section-head">
+            <h2 class="section-title"><span class="num">03</span>Temuan Utama</h2>
+            <div class="section-note">Temuan dari tab Overview dan BPP Per Unit, diturunkan langsung dari data sumber</div>
+            <div class="rule"></div>
+          </div>
+          <div class="insight-grid">
+            <div class="ins danger">
+              <div class="ins-title">Basis Data 2025 Belum Sebanding</div>
+              <div class="ins-text">
+                Rincian BPP sebelumnya mencatat total biaya Full PSA 2025 sebesar Rp57,56 T, sedangkan grafik
+                Unsur mencatat Rp47,26 T (Rp47,68 T dengan Beban Pinjaman). Selisih sekitar Rp9,9 T. Jika
+                total unsur dipakai, BPP Full PSA 2025 hanya sekitar Rp1.332/kWh, bukan Rp1.607,67, sehingga
+                kenaikan 2026 bisa mencapai sekitar +26%, bukan +4,83%.
+              </div>
+            </div>
+            <div class="ins warn">
+              <div class="ins-title">Penurunan Energi 2026 Berpotensi Semu</div>
+              <div class="ins-text">
+                Energi 2026 tercatat 29.217,89 GWh, turun 18,4% dari 35.804 GWh pada 2025. Judul data Unsur
+                menyebut data s.d. Oktober. Jika 2025 adalah setahun penuh, proporsi Jan–Okt 2025 (10/12)
+                hanya sekitar 29.837 GWh, sehingga penurunan yang setara hanya sekitar −2%.
+              </div>
+            </div>
+            <div class="ins warn">
+              <div class="ins-title">Kenaikan Biaya 2026 Berasal dari PTL</div>
+              <div class="ins-text">
+                Pembelian TL naik Rp1.551,6 miliar (+3,49%), terutama PSA (+Rp1.622,8 miliar, +3,67%). IP dan
+                IPP turun Rp71,2 miliar sebagai penahan kenaikan. Pembelian PSA menjadi sumber utama kenaikan
+                biaya.
+              </div>
+            </div>
+            <div class="ins ok">
+              <div class="ins-title">Komponen Non-PTL Datar Secara Netto</div>
+              <div class="ins-text">
+                Total non-PTL 2026 Rp2.842,5 miliar, hampir sama dengan 2025 (Rp2.840,4 miliar, +0,07%).
+                Kenaikan Adm Niaga (+Rp61,7 miliar) diimbangi penurunan Penyusutan (−Rp22,1 miliar),
+                Kepegawaian (−Rp25,7 miliar), Adm Umum (−Rp8,1 miliar), dan Pemakaian Material (−Rp6,5
+                miliar).
+              </div>
+            </div>
+            <div class="ins danger">
+              <div class="ins-title">Adm Niaga Naik 24,79%</div>
+              <div class="ins-text">
+                Biaya Adm Niaga naik dari Rp249,1 miliar menjadi Rp310,9 miliar, atau bertambah Rp61,7 miliar.
+                Ini satu-satunya komponen non-PTL dengan kenaikan besar dan menjadi penahan utama penurunan
+                komponen lain.
+              </div>
+            </div>
+            <div class="ins warn">
+              <div class="ins-title">BPP Tahunan 2026 Perlu Dikonfirmasi</div>
+              <div class="ins-text">
+                BPP Full PSA tahunan 2026 (Rp1.685,25) sama dengan BPP Oktober (Rp1.685), sedangkan rata-rata
+                bulanan Jan–Okt 2026 hanya Rp1.652,8. Perlu dikonfirmasi apakah angka tahunan adalah rata-rata
+                tertimbang energi periode yang sama.
+              </div>
+            </div>
+            <div class="ins danger">
+              <div class="ins-title">BPP Okt 2026 Masuk Zona Kuning</div>
+              <div class="ins-text">
+                BPP Full PSA Oktober 2026 Rp1.685 adalah 105,18% dari Oktober 2025 (Rp1.602). Nilai ini berada
+                di zona kuning (>90–110%) dan naik 5,18% dalam setahun.
+              </div>
+            </div>
+            <div class="ins ok">
+              <div class="ins-title">Laju Kenaikan Bulanan Melambat</div>
+              <div class="ins-text">
+                BPP bulanan naik 5,8% dari Januari (Rp1.593) ke Oktober 2026 (Rp1.685). Periode yang sama pada
+                2025 naik 19,7% (Rp1.338 ke Rp1.602). Kenaikan bulanan 2026 lebih landai, tetapi level BPP
+                sudah lebih tinggi.
+              </div>
+            </div>
+            <div class="ins warn">
+              <div class="ins-title">Dispersi BPP Non PSA Lebar</div>
+              <div class="ins-text">
+                BPP Non PSA berkisar Rp65,41 (SMG) hingga Rp142,65 (MGL), selisih lebih dari dua kali lipat.
+                Unit dengan BPP Non PSA tinggi perlu ditelusuri komponen non-PSA-nya.
+              </div>
+            </div>
+            <div class="ins">
+              <div class="ins-title">Konsentrasi Biaya &amp; Energi</div>
+              <div class="ins-text">
+                Empat unit terbesar (SMG, KDS, SKA, TGL) menyumbang 49,75% biaya dan 50,05% energi gabungan.
+                Biaya dan energi berjalan beriringan di unit-unit dominan.
+              </div>
+            </div>
+          </div>
+          <h3 class="sub-title">Temuan Per Unit</h3>
+          <div class="grid">
+            <div class="callout teal">
+              <b>TGL — BPP Full PSA Tertinggi.</b> BPP TGL Rp1.743 per kWh, sekitar 3,44% di atas gabungan
+              (Rp1.685). Energi 2.803,75 GWh dengan biaya operasi Rp4.887,89 M.
+            </div>
+            <div class="callout">
+              <b>PKL — BPP Full PSA Terendah.</b> BPP PKL Rp1.474 per kWh, sekitar 12,52% di bawah gabungan.
+              Selisihnya Rp269 per kWh dengan TGL, sekitar 18% dari BPP TGL, layak dijadikan pembanding.
+            </div>
+            <div class="callout">
+              <b>SMG &amp; KDS — Penyumbang Energi Terbesar.</b> SMG 4.599,63 GWh dan KDS 4.033,09 GWh,
+              bersama 29,55% dari energi gabungan. SMG memiliki biaya tertinggi (Rp7.474,71 M), tetapi BPP-nya
+              Rp1.625 atau di bawah gabungan.
+            </div>
+            <div class="callout red">
+              <b>MGL &amp; PWK — BPP Non PSA Tertinggi.</b> BPP Non PSA MGL Rp142,65 dan PWK Rp134,34, lebih
+              dari dua kali SMG (Rp65,41). Porsi pembelian PSA keduanya juga paling rendah (91,63% dan
+              91,94%).
+            </div>
+            <div class="callout red">
+              <b>KANTOR UID &amp; UP2D — Tanpa Energi.</b> Kedua unit tidak memiliki kWh sehingga BPP tidak
+              terhitung. Beban Pinjaman Rp428,59 M menyumbang 67,12% biaya KANTOR UID (Rp638,55 M). UP2D
+              mencatat Rp169,69 M tanpa pembelian PSA.
+            </div>
+            <div class="callout">
+              <b>Empat Unit Dominan.</b> SMG, KDS, SKA, dan TGL menyumbang 49,75% biaya operasi gabungan dan
+              50,05% energi gabungan. Pengendalian biaya di keempat unit ini berdampak besar pada BPP
+              gabungan.
+            </div>
+            <div class="callout blue">
+              <b>Pangsa Energi vs Pangsa Biaya.</b> Unit dengan pangsa biaya lebih kecil daripada pangsa
+              energi memiliki BPP di bawah gabungan, dan sebaliknya.
+            </div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-head">
+            <h2 class="section-title"><span class="num">04</span>Rekomendasi</h2>
+            <div class="section-note">Usulan tindak lanjut berdasarkan temuan di atas</div>
+            <div class="rule"></div>
+          </div>
+          <div class="reco">
+            <div class="reco-card">
+              <div class="k">Rekomendasi 1 · Samakan Basis Periode</div>
+              <p>
+                Pastikan seluruh data 2022–2026 memakai periode yang sama (Jan–Okt atau setahun penuh) sebelum
+                perbandingan tahunan dipaparkan ke eksekutif.
+              </p>
+            </div>
+            <div class="reco-card">
+              <div class="k">Rekomendasi 2 · Rekonsiliasi Total 2025</div>
+              <p>
+                Telusuri selisih sekitar Rp9,9 triliun antara rincian lama (Rp57,56 T) dan grafik Unsur
+                (Rp47,26 T) untuk tahun 2025, lalu tetapkan satu sumber yang disepakati.
+              </p>
+            </div>
+            <div class="reco-card">
+              <div class="k">Rekomendasi 3 · Konfirmasi BPP Tahunan 2026</div>
+              <p>
+                Pastikan BPP tahunan 2026 (Rp1.685,25) dihitung sebagai rata-rata tertimbang energi dari bulan
+                yang sama, dan bandingkan dengan rata-rata bulanan Rp1.652,8.
+              </p>
+            </div>
+            <div class="reco-card">
+              <div class="k">Rekomendasi 4 · Pengendalian PSA</div>
+              <p>
+                Pembelian TL PSA mencapai 93,81% dari unsur biaya dan menjadi sumber kenaikan terbesar.
+                Fokuskan evaluasi harga dan volume pembelian energi.
+              </p>
+            </div>
+            <div class="reco-card">
+              <div class="k">Rekomendasi 5 · Telusuri Adm Niaga</div>
+              <p>
+                Biaya Adm Niaga naik 24,79% (Rp61,7 miliar). Telusuri penyebab kenaikan dan apakah berkaitan
+                dengan volume transaksi atau tarif.
+              </p>
+            </div>
+            <div class="reco-card">
+              <div class="k">Rekomendasi 6 · Pantau Zona BPP Bulanan</div>
+              <p>
+                Jadikan zona 90–110% dari BPP Okt 2025 sebagai acuan pemantauan bulanan, yaitu sekitar
+                Rp1.442–Rp1.762/kWh. Di atas Rp1.762 perlu eskalasi.
+              </p>
+            </div>
+            <div class="reco-card">
+              <div class="k">Rekomendasi 7 · BPP Non PSA MGL &amp; PWK</div>
+              <p>Telusuri komponen non-pembelian di MGL dan PWK, yang BPP Non PSA-nya lebih dari dua kali SMG.</p>
+            </div>
+            <div class="reco-card">
+              <div class="k">Rekomendasi 8 · Konfirmasi KANTOR UID &amp; UP2D</div>
+              <p>
+                Konfirmasi alokasi Beban Pinjaman (Rp428,59 miliar) dan Kepegawaian KANTOR UID (Rp96,89
+                miliar), serta apakah ada energi UP2D yang belum tercatat.
+              </p>
+            </div>
+            <div class="reco-card">
+              <div class="k">Rekomendasi 9 · Benchmark PKL vs TGL</div>
+              <p>
+                Selisih BPP Full PSA antara PKL (Rp1.474) dan TGL (Rp1.743) sebesar Rp269 per kWh. Bandingkan
+                komposisi biayanya sebagai bahan pembelajaran.
+              </p>
+            </div>
+          </div>
+          <div class="callout red">
+            <b>Catatan Basis Data:</b> Overview memakai total unsur tanpa Beban Pinjaman dan disajikan dalam
+            Rp Miliar. Tab BPP Per Unit memakai total termasuk Beban Pinjaman. Selisih keduanya (Rp428,59
+            miliar) sama dengan Beban Pinjaman, sehingga keduanya konsisten dan dapat direkonsiliasi.
+            Perbandingan 2025 dengan data lama belum konsisten (lihat temuan pertama).
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <div>Sumber: Data Unsur Biaya Operasi, BPP Bulanan, dan BPP Per Unit · PLN UID Jawa Tengah</div>
+        <div>Strictly Private &amp; Confidential</div>
       </div>
-      <div class="box">
-        <h3>Porsi Energi dan Porsi Biaya per Unit (%) terhadap Total Energi dan Total Biaya</h3>
-        <div class="chart tall"><canvas id="shareKwhChart"></canvas></div>
-        <div class="legend-row">Unit dengan pangsa biaya lebih kecil daripada pangsa energi memiliki BPP di bawah gabungan, dan sebaliknya.</div>
-      </div>
-    </div>
-
-    <div class="grid">
-      <div class="callout teal"><b>TGL — BPP Full PSA Tertinggi.</b> BPP TGL Rp 1.743 per kWh, sekitar 3,44% di atas gabungan (Rp 1.685). Energi 2.803,75 GWh dengan biaya operasi Rp 4.887,89 M.</div>
-      <div class="callout"><b>PKL — BPP Full PSA Terendah.</b> BPP PKL Rp 1.474 per kWh, sekitar 12,52% di bawah gabungan. Selisihnya Rp 269 per kWh dengan TGL, layak dijadikan pembanding.</div>
-      <div class="callout"><b>SMG &amp; KDS — Penyumbang Energi Terbesar.</b> SMG 4.599,63 GWh dan KDS 4.033,09 GWh, bersama 29,55% dari energi gabungan. SMG memiliki biaya tertinggi (Rp 7.474,71 M), tetapi BPP-nya Rp 1.625 atau di bawah gabungan.</div>
-      <div class="callout red"><b>MGL &amp; PWK — BPP Non PSA Tertinggi.</b> BPP Non PSA MGL Rp 142,65 dan PWK Rp 134,34, lebih dari dua kali SMG (Rp 65,41). Porsi pembelian PSA keduanya juga paling rendah (91,63% dan 91,94%).</div>
-      <div class="callout red"><b>KANTOR UID &amp; UP2D — Tanpa Energi.</b> Kedua unit tidak memiliki kWh sehingga BPP tidak terhitung. Beban Pinjaman Rp 428,59 M menyumbang 67,12% biaya KANTOR UID (Rp 638,55 M). UP2D mencatat Rp 169,69 M tanpa pembelian PSA.</div>
-      <div class="callout"><b>Empat Unit Dominan.</b> SMG, KDS, SKA, dan TGL menyumbang 49,75% biaya operasi gabungan dan 50,05% energi gabungan. Pengendalian biaya di keempat unit ini berdampak besar pada BPP gabungan.</div>
-    </div>
-
-    <div class="box">
-      <h3>Komponen Biaya per Unit (Rp Miliar, diurutkan dari total terbesar)</h3>
-      <div class="table-wrap"><table id="komponenTable" class="wide">
-        <thead><tr>
-          <th>Unit</th><th>Pembelian TL PSA</th><th>Pembelian TL IP</th><th>Pembelian TL IPP</th>
-          <th>Sewa</th><th>BBM HSD</th><th>Pemeliharaan*</th><th>Kepegawaian</th>
-          <th>Penyusutan</th><th>Administrasi*</th><th>Beban Pinjaman</th><th>Total Biaya</th>
-        </tr></thead>
-        <tbody></tbody>
-        <tfoot id="komponenFoot"></tfoot>
-      </table></div>
-      <div class="table-note">* Subtotal: Pemeliharaan = Pemakaian Material + Jasa Borong. Administrasi = Adm Niaga + Adm Umum. Tanda "–" berarti nilai nol atau tidak tersedia.</div>
-    </div>
-
-    <div class="box">
-      <h3>Detail BPP per Unit (diurutkan dari total biaya terbesar)</h3>
-      <div class="table-wrap"><table id="unitDetailTable">
-        <thead><tr>
-          <th>Unit</th><th>Total Biaya (Rp M)</th><th>Pembelian TL PSA (Rp M)</th><th>% PSA thd Total</th>
-          <th>Energi (GWh)</th><th>BPP Full PSA</th><th>BPP Non PSA</th><th>Selisih Full vs Gabungan</th>
-        </tr></thead>
-        <tbody></tbody>
-        <tfoot id="unitDetailFoot"></tfoot>
-      </table></div>
-      <div class="table-note">KANTOR UID dan UP2D tidak memiliki energi (kWh), sehingga BPP ditampilkan "–". Klik judul kolom untuk mengurutkan ulang.</div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== 03 ANALISIS & REKOMENDASI ===================== -->
-<section id="insight" class="panel">
-  <div class="section">
-    <h2 class="section-title"><span class="num">03</span>Analisis &amp; Rekomendasi</h2>
-    <div class="rule"></div>
-
-    <h3 class="sub-title">Temuan Utama</h3>
-    <div class="insight-grid">
-      <div class="ins warn">
-        <div class="ins-title">Pembelian PSA Menutup Seluruh Kenaikan Biaya</div>
-        <div class="ins-text">Pembelian TL PSA naik Rp 1.622,8 miliar (+3,67%) pada 2026 vs 2025. Kenaikan ini melampaui kenaikan total unsur sebesar Rp 1.553,6 miliar (+3,29%).</div>
-      </div>
-      <div class="ins ok">
-        <div class="ins-title">Pembelian IP &amp; IPP Turun Tajam</div>
-        <div class="ins-text">IPP turun 55,90% (Rp 52,9 miliar) dan IP turun 11,92% (Rp 18,3 miliar). Penurunan keduanya total Rp 71,2 miliar dan menjadi penahan kenaikan PSA.</div>
-      </div>
-      <div class="ins danger">
-        <div class="ins-title">Adm Niaga Naik 24,79%</div>
-        <div class="ins-text">Biaya Adm Niaga naik dari Rp 249,1 miliar menjadi Rp 310,9 miliar, atau bertambah Rp 61,7 miliar. Ini satu-satunya komponen non-PSA dengan kenaikan besar.</div>
-      </div>
-      <div class="ins warn">
-        <div class="ins-title">Dispersi BPP Non PSA Lebar</div>
-        <div class="ins-text">BPP Non PSA berkisar Rp 65,41 (SMG) hingga Rp 142,65 (MGL), selisih lebih dari dua kali lipat. Unit dengan BPP Non PSA tinggi perlu ditelusuri komponen non-PSA-nya.</div>
-      </div>
-      <div class="ins">
-        <div class="ins-title">Konsentrasi Biaya &amp; Energi</div>
-        <div class="ins-text">Empat unit terbesar (SMG, KDS, SKA, TGL) menyumbang 49,75% biaya dan 50,05% energi gabungan. Biaya dan energi berjalan beriringan di unit-unit dominan.</div>
-      </div>
-      <div class="ins danger">
-        <div class="ins-title">Periode &amp; Cakupan Perlu Dikonfirmasi</div>
-        <div class="ins-text">Tab Overview memakai total unsur tanpa Beban Pinjaman, sedangkan tab Unit memakai total termasuk Beban Pinjaman. Keduanya dapat direkonsiliasi, tetapi periode 2026 (YTD atau setahun penuh) perlu dikonfirmasi sebelum dipaparkan.</div>
-      </div>
-    </div>
-
-    <h3 class="sub-title">Rekomendasi</h3>
-    <div class="reco">
-      <div class="reco-card"><div class="k">Rekomendasi 1 · Verifikasi Periode</div><p>Pastikan periode 2026 (YTD atau setahun penuh) dan sumber energi sebelum angka BPP dipaparkan ke eksekutif.</p></div>
-      <div class="reco-card"><div class="k">Rekomendasi 2 · Pengendalian PSA</div><p>Pembelian TL PSA mencapai 93,81% dari unsur biaya dan menjadi sumber kenaikan terbesar. Fokuskan evaluasi harga dan volume pembelian energi.</p></div>
-      <div class="reco-card"><div class="k">Rekomendasi 3 · Telusuri Adm Niaga</div><p>Biaya Adm Niaga naik 24,79% (Rp 61,7 miliar). Telusuri penyebab kenaikan dan apakah berkaitan dengan volume transaksi atau tarif.</p></div>
-      <div class="reco-card"><div class="k">Rekomendasi 4 · BPP Non PSA MGL &amp; PWK</div><p>Telusuri komponen non-pembelian di MGL dan PWK, yang BPP Non PSA-nya lebih dari dua kali SMG.</p></div>
-      <div class="reco-card"><div class="k">Rekomendasi 5 · Konfirmasi KANTOR UID &amp; UP2D</div><p>Konfirmasi alokasi Beban Pinjaman (Rp 428,59 miliar) dan Kepegawaian KANTOR UID (Rp 96,89 miliar), serta apakah ada energi UP2D yang belum tercatat.</p></div>
-      <div class="reco-card"><div class="k">Rekomendasi 6 · Benchmark PKL vs TGL</div><p>Selisih BPP Full PSA antara PKL (Rp 1.474) dan TGL (Rp 1.743) sebesar Rp 269 per kWh. Bandingkan komposisi biayanya sebagai bahan pembelajaran.</p></div>
-    </div>
-
-    <div class="callout red"><b>Catatan Basis Data:</b> Tab Overview memakai total unsur tanpa Beban Pinjaman dan disajikan dalam Rp Miliar. Tab BPP Per Unit memakai total termasuk Beban Pinjaman. Selisih keduanya (Rp 428,59 miliar) sama dengan Beban Pinjaman, sehingga keduanya konsisten dan dapat direkonsiliasi.</div>
-  </div>
-</section>
-
-</main>
-
-<footer class="footer">
-  <div class="wrap">
-    <div>Sumber: Data Unsur Biaya Operasi, BPP Bulanan, dan BPP Per Unit · PLN UID Jawa Tengah</div>
-    <div>Strictly Private &amp; Confidential</div>
-  </div>
-</footer>
-
-<script>
-/* ---------- HELPERS ---------- */
-const C = {
-  pln:'#0B2E4F', navyS:'#12406B', gold:'#C9A227', blue:'#2877A8', teal:'#0E7C7B',
-  green:'#1E7A4C', greenL:'#159A98', red:'#B23A2E', purple:'#7656A6', amber:'#B8872F',
-  grey:'#6B7280', text2:'#41526B', grid:'#E7E9EC'
-};
-Chart.defaults.font.family = "Arial, Helvetica, sans-serif";
-Chart.defaults.color = C.text2;
-Chart.defaults.font.size = 11;
-
-const fN  = (v,dg=0) => (v==null || isNaN(v)) ? '–' : v.toLocaleString('id-ID',{minimumFractionDigits:dg,maximumFractionDigits:dg});
-const fS  = (v,dg=2) => (v>0?'+':'') + fN(v,dg) + '%';
-const dif = (a,b) => (b ? (a/b-1)*100 : 0);
-const pc  = (a,b) => (b ? a/b*100 : 0);
-const el  = id => document.getElementById(id);
-const charts = {};
-const resetC = id => { if(charts[id]) charts[id].destroy(); };
-const legendOpts = {position:'top',align:'end',labels:{boxWidth:10,boxHeight:10,font:{size:11}}};
-
-/* ---------- TAB SWITCH ---------- */
-const TAB_KEY = 'bppAnalysis.activeTab';
-function activateTab(name){
-  const btn = document.querySelector('.tab[data-tab="'+name+'"]');
-  const panel = document.getElementById(name);
-  if(!btn || !panel) return false;
-  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
-  btn.classList.add('active');
-  panel.classList.add('active');
-  setTimeout(()=>Object.values(charts).forEach(c=>c && c.resize()),100);
-  return true;
-}
-document.querySelectorAll('.tab').forEach(btn=>{
-  btn.addEventListener('click',function(){
-    activateTab(this.dataset.tab);
-    try{ sessionStorage.setItem(TAB_KEY, this.dataset.tab); }catch(e){}
-  });
-});
-
-/* ---------- SORTABLE TABLES ---------- */
-function makeTableSortable(table){
-  const headers = table.querySelectorAll('thead th');
-  headers.forEach((th,col)=>{
-    th.title = 'Klik untuk mengurutkan';
-    const ic = document.createElement('span');
-    ic.className = 'sort-ic';
-    ic.textContent = '↕';
-    th.appendChild(ic);
-    th.addEventListener('click',()=>{
-      const tbody = table.tBodies[0];
-      const rows = Array.from(tbody.rows);
-      const dir = th.dataset.sortDir==='desc' ? 'asc' : 'desc';
-      headers.forEach(h=>{
-        delete h.dataset.sortDir;
-        h.classList.remove('sort-asc','sort-desc');
-        const s=h.querySelector('.sort-ic'); if(s) s.textContent='↕';
-      });
-      th.dataset.sortDir = dir;
-      th.classList.add(dir==='asc'?'sort-asc':'sort-desc');
-      th.querySelector('.sort-ic').textContent = dir==='asc'?'↑':'↓';
-      const parse = row => {
-        let t = row.cells[col].textContent.trim();
-        const neg = t.startsWith('(') || t.startsWith('-') || t.startsWith('−');
-        const n = parseFloat(t.replace(/\./g,'').replace(/,/g,'.').replace(/%/g,'').replace(/[()+\-−]/g,'').replace(/–/g,''));
-        if(Number.isNaN(n)) return t.toLowerCase();
-        return neg ? -n : n;
+    </footer>
+    <script>
+      /* ---------- HELPERS ---------- */
+      const C = {
+        pln: '#0B2E4F', navyS: '#12406B', gold: '#C9A227', blue: '#2877A8', teal: '#0E7C7B',
+        green: '#1E7A4C', greenL: '#159A98', red: '#B23A2E', purple: '#7656A6', amber: '#B8872F',
+        grey: '#6B7280', text2: '#41526B', grid: '#E7E9EC'
       };
-      rows.sort((a,b)=>{
-        const av=parse(a), bv=parse(b);
-        if(typeof av==='number' && typeof bv==='number') return dir==='asc'?av-bv:bv-av;
-        return dir==='asc'?String(av).localeCompare(String(bv),'id'):String(bv).localeCompare(String(av),'id');
+      Chart.defaults.font.family = "Arial, Helvetica, sans-serif";
+      Chart.defaults.color = C.text2;
+      Chart.defaults.font.size = 11;
+
+      const fN = (v, dg = 0) => (v == null || isNaN(v)) ? '–' : v.toLocaleString('id-ID', { minimumFractionDigits: dg, maximumFractionDigits: dg });
+      const fS = (v, dg = 2) => (v > 0 ? '+' : '') + fN(v, dg) + '%';
+      const dif = (a, b) => (b ? (a / b - 1) * 100 : 0);
+      const pc = (a, b) => (b ? a / b * 100 : 0);
+      const el = id => document.getElementById(id);
+      const charts = {};
+      const resetC = id => { if (charts[id]) charts[id].destroy(); };
+
+      /* ---------- LEGEND HTML (klik = tampil/sembunyi) ---------- */
+      const LEGDEF = {};
+      function togArr(a, i) {
+        if (a[i] && a.filter(Boolean).length === 1) return false;
+        a[i] = !a[i]; return true;
+      }
+      const LEGVIS = {};
+      function defLegend(chartKey, elId, series) {
+        LEGDEF[chartKey] = { el: elId, series };
+        if (!LEGVIS[elId]) LEGVIS[elId] = series.map(() => true);
+      }
+      function legParam(chartKey, map, val) {
+        const d = LEGDEF[chartKey]; if (!d) return;
+        const only = map[val];
+        LEGVIS[d.el] = d.series.map((x, i) => only === -1 ? true : i === only);
+      }
+      function legSet(chartKey) {
+        const d = LEGDEF[chartKey]; if (!d) return;
+        const c = charts[chartKey]; if (!c) return;
+        const box = document.getElementById(d.el);
+        const v = LEGVIS[d.el];
+        box.innerHTML = d.series.map((x, i) => `<span data-i="${i}" class="${v[i] ? '' : 'off'}">${x.dot ? `<i class="dot" style="border-color:${x.color}"></i>` : `<i style="background:${x.color}"></i>`}${x.label}</span>`).join('');
+        box.onclick = e => {
+          const t = e.target.closest('span[data-i]'); if (!t) return;
+          if (!togArr(v, +t.dataset.i)) return;
+          legSet(chartKey);
+        };
+        v.forEach((on, i) => c.setDatasetVisibility(i, on));
+        c.update('none');
+      }
+
+      /* ---------- LABEL TOTAL DI UJUNG BATANG + POP-UP TOTAL ---------- */
+      function rowTot(ch, i) { let s = 0; ch.data.datasets.forEach((d, j) => { if (!ch.isDatasetVisible(j)) return; const v = +d.data[i]; if (!isNaN(v)) s += v; }); return s; }
+      function rowFull(ch, i) { let s = 0; ch.data.datasets.forEach(d => { const v = +d.data[i]; if (!isNaN(v)) s += v; }); return s; }
+      function rowEnd(ch, i) { let e = 0; ch.data.datasets.forEach((d, j) => { if (!ch.isDatasetVisible(j)) return; const v = +d.data[i]; if (!isNaN(v) && v > 0) e += v; }); return e; }
+
+      const totalLabelPlugin = {
+        id: 'totalLabel',
+        afterDatasetsDraw(chart, args, opts) {
+          if (!opts || !opts.fmt) return;
+          const { ctx } = chart, x = chart.scales.x;
+          ctx.save();
+          ctx.font = '700 10.5px Arial, Helvetica, sans-serif';
+          ctx.textBaseline = 'middle';
+          chart.data.labels.forEach((lab, i) => {
+            let py = null;
+            for (let j = 0; j < chart.data.datasets.length && py === null; j++) {
+              if (!chart.isDatasetVisible(j)) continue;
+              const e = chart.getDatasetMeta(j).data[i];
+              if (e) py = e.y;
+            }
+            if (py === null) return;
+            const txt = opts.fmt(rowTot(chart, i));
+            const w = ctx.measureText(txt).width;
+            const px = Math.min(x.getPixelForValue(rowEnd(chart, i)) + 7, chart.width - w - 2);
+            ctx.fillStyle = C.pln; ctx.textAlign = 'left';
+            ctx.fillText(txt, px, py);
+          });
+          ctx.restore();
+        }
+      };
+
+      /* Gaya pop-up (tooltip) seragam untuk grafik batang */
+      const TIP = {
+        backgroundColor: 'rgba(8,30,54,.94)', titleColor: '#FFFFFF', bodyColor: '#DCE4EE', footerColor: '#C9A227',
+        padding: 10, cornerRadius: 5, caretPadding: 8, displayColors: true,
+        boxWidth: 10, boxHeight: 10, boxPadding: 4,
+        titleFont: { size: 12, weight: '700' }, bodyFont: { size: 11.5 }, footerFont: { size: 11.5, weight: '700' }
+      };
+
+      /* ---------- EFEK TITIK LINGKARAN BERDENYUT (sama dengan grafik % Realisasi Bayar) ---------- */
+      const alphaHex = a => Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16).padStart(2, '0');
+      function pulseLoop(chart) {
+        if (chart._pulseRaf) return;
+        const step = () => {
+          chart._pulseRaf = null;
+          if (!chart._pulse) { try { chart.draw(); } catch (e) { } return; }
+          try { chart.draw(); } catch (e) { chart._pulse = null; return; }
+          chart._pulseRaf = requestAnimationFrame(step);
+        };
+        chart._pulseRaf = requestAnimationFrame(step);
+      }
+      const pointPulsePlugin = {
+        id: 'pointPulse',
+        afterEvent(chart, args) {
+          const li = chart.data.datasets.findIndex(d => d.type === 'line');
+          if (li < 0) return;
+          const e = args.event;
+          let hit = null;
+          if (e.type !== 'mouseout' && e.x != null && e.y != null) {
+            if (!chart.isDatasetVisible(li)) { chart._pulse = null; return; }
+            const meta = chart.getDatasetMeta(li);
+            let idx = -1;
+            /* 1) kursor tepat di lingkaran (jari-jari visual + sedikit toleransi) */
+            meta.data.forEach((pt, i) => {
+              if (idx >= 0) return;
+              const rr = (pt.options.radius || 7) + 4;
+              if (Math.hypot(e.x - pt.x, e.y - pt.y) <= rr) idx = i;
+            });
+            /* 2) kursor di dalam batang pada kategori yang sama */
+            if (idx < 0) {
+              for (let d = 0; d < chart.data.datasets.length && idx < 0; d++) {
+                if (d === li || !chart.isDatasetVisible(d)) continue;
+                chart.getDatasetMeta(d).data.forEach((bar, i) => {
+                  if (idx < 0 && bar.inRange(e.x, e.y)) idx = i;
+                });
+              }
+            }
+            /* 3) kursor di area antara lingkaran dan puncak batang pada kolom yang sama */
+            if (idx < 0) {
+              const barDs = chart.data.datasets.map((_, d) => d).filter(d => d !== li && chart.isDatasetVisible(d));
+              for (let i = 0; i < meta.data.length && idx < 0; i++) {
+                const bars = barDs.map(d => chart.getDatasetMeta(d).data[i]).filter(Boolean);
+                if (!bars.length) continue;
+                const left = Math.min(...bars.map(b => b.x - b.width / 2));
+                const right = Math.max(...bars.map(b => b.x + b.width / 2));
+                const top = Math.min(...bars.map(b => b.y));
+                const pt = meta.data[i];
+                const yMin = Math.min(pt.y, top), yMax = Math.max(pt.y, top);
+                if (e.x >= left && e.x <= right && e.y >= yMin && e.y <= yMax) idx = i;
+              }
+            }
+            if (idx >= 0) {
+              const pt = meta.data[idx];
+              const bc = chart.data.datasets[li].pointBorderColor;
+              hit = { x: pt.x, y: pt.y, r: (pt.options.radius || 7), color: Array.isArray(bc) ? bc[idx] : bc };
+            }
+          }
+          chart._pulse = hit;
+          if (hit) pulseLoop(chart);
+        },
+        afterDatasetsDraw(chart) {
+          const pl = chart._pulse;
+          if (!pl) return;
+          const ctx = chart.ctx, now = performance.now();
+          ctx.save();
+          /* Garis tegak putus-putus dari lingkaran hingga sumbu mendatar, warna titik */
+          const a = chart.chartArea;
+          ctx.setLineDash([4, 3]);
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = pl.color;
+          ctx.beginPath();
+          ctx.moveTo(pl.x, pl.y + pl.r + 2);
+          ctx.lineTo(pl.x, a.bottom);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          for (let k = 0; k < 2; k++) {
+            const ph = ((now / 1400) + k * 0.5) % 1;
+            const r = pl.r + 4 + ph * 18, al = 1 - ph;
+            ctx.beginPath(); ctx.arc(pl.x, pl.y, r, 0, Math.PI * 2);
+            ctx.fillStyle = pl.color + alphaHex(al * 0.22); ctx.fill();
+            ctx.lineWidth = 2; ctx.strokeStyle = pl.color + alphaHex(al * 0.9); ctx.stroke();
+          }
+          ctx.restore();
+        }
+      };
+
+      /* ---------- TAB SWITCH ---------- */
+      const TAB_KEY = 'bppAnalysis.activeTab';
+      function activateTab(name) {
+        const btn = document.querySelector('.tab[data-tab="' + name + '"]');
+        const panel = document.getElementById(name);
+        if (!btn || !panel) return false;
+        document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        panel.classList.add('active');
+        setTimeout(() => Object.values(charts).forEach(c => c && c.resize()), 100);
+        return true;
+      }
+      document.querySelectorAll('.tab').forEach(btn => {
+        btn.addEventListener('click', function () {
+          if (!activateTab(this.dataset.tab)) return;
+          try { sessionStorage.setItem(TAB_KEY, this.dataset.tab); sessionStorage.setItem('bppAnalysis.scrollY', '0'); } catch (e) { }
+          fromTop();
+        });
       });
-      rows.forEach(r=>tbody.appendChild(r));
-    });
-  });
-}
+      /* Pindah tab: tampilkan halaman dari atas */
+      function fromTop() {
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+        document.querySelector('.tabbar').scrollLeft = 0;
+      }
 
-/* =====================================================
-   DATA 01 — UNSUR BIAYA OPERASI (Rupiah penuh)
-   ===================================================== */
-const YRS = ['2022','2023','2024','2025','2026'];
-const UNS = {
-  psa:  [34237467495867,35802868831650,40128219267580,44168665924763,45791471877518],
-  ip:   [88445226023,114686571235,115260258960,153537533274,135236386953],
-  ipp:  [113098985083,82812098384,101237250793,94700680324,41767491860],
-  sewa: [5744299524,3759033179,4378303885,15733975510,16439515471],
-  hsd:  [0,1185030494,2710657219,2423163101,3742834953],
-  mat:  [66669014614,88994832613,52850153926,40770991582,34254770717],
-  jasa: [484925518759,565320215197,662640631829,694739001986,695420954429],
-  kep:  [468204621771,602832710913,740388667639,729320695538,703596041979],
-  peny: [856306031330,912687576643,972902780705,1042830482082,1020760105016],
-  niaga:[184495844119,219140309903,251682781431,249112477356,310860892825],
-  umum: [48616184707,54244765913,62304514202,65497142236,57424012163]
-};
-const UNS_LABEL = {
-  psa:'Pembelian TL PSA', ip:'Pembelian TL IP', ipp:'Pembelian TL IPP', sewa:'Sewa', hsd:'BBM HSD',
-  mat:'Pemakaian Material', jasa:'Jasa Borong', kep:'Kepegawaian', peny:'Penyusutan',
-  niaga:'Adm Niaga', umum:'Adm Umum'
-};
-const UNS_KEYS = Object.keys(UNS_LABEL);
-const TOT_UNS = YRS.map((_,i)=>UNS_KEYS.reduce((s,k)=>s+UNS[k][i],0));
-const PTL = YRS.map((_,i)=>UNS.psa[i]+UNS.ip[i]+UNS.ipp[i]);
-const PTL_SH = YRS.map((_,i)=>pc(PTL[i],TOT_UNS[i]));
+      /* =====================================================
+         DATA 01 — UNSUR BIAYA OPERASI (Rupiah penuh)
+         ===================================================== */
+      const YRS = ['2022', '2023', '2024', '2025', '2026'];
+      const UNS = {
+        psa: [34237467495867, 35802868831650, 40128219267580, 44168665924763, 45791471877518],
+        ip: [88445226023, 114686571235, 115260258960, 153537533274, 135236386953],
+        ipp: [113098985083, 82812098384, 101237250793, 94700680324, 41767491860],
+        sewa: [5744299524, 3759033179, 4378303885, 15733975510, 16439515471],
+        hsd: [0, 1185030494, 2710657219, 2423163101, 3742834953],
+        mat: [66669014614, 88994832613, 52850153926, 40770991582, 34254770717],
+        jasa: [484925518759, 565320215197, 662640631829, 694739001986, 695420954429],
+        kep: [468204621771, 602832710913, 740388667639, 729320695538, 703596041979],
+        peny: [856306031330, 912687576643, 972902780705, 1042830482082, 1020760105016],
+        niaga: [184495844119, 219140309903, 251682781431, 249112477356, 310860892825],
+        umum: [48616184707, 54244765913, 62304514202, 65497142236, 57424012163]
+      };
+      const UNS_LABEL = {
+        psa: 'Pembelian TL PSA', ip: 'Pembelian TL IP', ipp: 'Pembelian TL IPP', sewa: 'Sewa', hsd: 'BBM HSD',
+        mat: 'Pemakaian Material', jasa: 'Jasa Borong', kep: 'Kepegawaian', peny: 'Penyusutan',
+        niaga: 'Adm Niaga', umum: 'Adm Umum'
+      };
+      const UNS_KEYS = Object.keys(UNS_LABEL);
+      const TOT_UNS = YRS.map((_, i) => UNS_KEYS.reduce((s, k) => s + UNS[k][i], 0));
+      const PTL = YRS.map((_, i) => UNS.psa[i] + UNS.ip[i] + UNS.ipp[i]);
+      const PTL_SH = YRS.map((_, i) => pc(PTL[i], TOT_UNS[i]));
 
-/* Data BPP bulanan (Rp/kWh) */
-const MONTHS = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-const BM = {
-  2022:[1122,1167,1233,1266,1308,1326,1354,1383,1396,1425,1447,1459],
-  2023:[1564,1580,1551,1485,1472,1469,1473,1454,1472,1469,1479,1476],
-  2024:[1440,1477,1478,1509,1527,1536,1533,1537,1534,1522,1522,1522],
-  2025:[1338,1356,1445,1498,1564,1577,1578,1590,1596,1602,1607,1608],
-  2026:[1593,1615,1647,1638,1650,1663,1673,1681,1683,1685,null,null]
-};
-const BM_COLOR = {2022:'#9AA5B1',2023:C.blue,2024:C.teal,2025:C.gold,2026:C.pln};
+      /* Data BPP bulanan (Rp/kWh) */
+      const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      const BM = {
+        2022: [1122, 1167, 1233, 1266, 1308, 1326, 1354, 1383, 1396, 1425, 1447, 1459],
+        2023: [1564, 1580, 1551, 1485, 1472, 1469, 1473, 1454, 1472, 1469, 1479, 1476],
+        2024: [1440, 1477, 1478, 1509, 1527, 1536, 1533, 1537, 1534, 1522, 1522, 1522],
+        2025: [1338, 1356, 1445, 1498, 1564, 1577, 1578, 1590, 1596, 1602, 1607, 1608],
+        2026: [1593, 1615, 1647, 1638, 1650, 1663, 1673, 1681, 1683, 1685, null, null]
+      };
+      const BM_COLOR = { 2022: '#9AA5B1', 2023: C.blue, 2024: C.teal, 2025: C.gold, 2026: C.pln };
 
-/* ---------- OVERVIEW: TREN TOTAL & PTL ---------- */
-charts.trend = new Chart(el('trendUnsurChart'),{
-  type:'bar',
-  data:{labels:YRS,datasets:[
-    {type:'bar',order:1,label:'Total Unsur Biaya Operasi (Rp T)',data:TOT_UNS.map(v=>+(v/1e12).toFixed(3)),backgroundColor:C.pln,borderRadius:3,yAxisID:'y',maxBarThickness:48},
-    {type:'line',order:0,label:'PTL (% dari total)',data:PTL_SH.map(v=>+v.toFixed(2)),
-      borderColor:C.gold,backgroundColor:'#FFFFFF',yAxisID:'y1',tension:.3,borderWidth:2,
-      pointRadius:6,pointHoverRadius:8,pointBackgroundColor:'#FFFFFF',pointBorderColor:C.gold,pointBorderWidth:2.5}
-  ]},
-  options:{
-    responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
-    plugins:{legend:legendOpts,tooltip:{callbacks:{label:c=>c.dataset.yAxisID==='y'
-      ? c.dataset.label+': Rp '+fN(c.raw,2)+' T'
-      : c.dataset.label+': '+fN(c.raw,2)+'%'}}},
-    scales:{
-      x:{grid:{display:false}},
-      y:{position:'left',grid:{color:C.grid},title:{display:true,text:'Rp Triliun'}},
-      y1:{position:'right',min:92,max:95,grid:{display:false},title:{display:true,text:'% PTL'}}
-    }
-  }
-});
+      /* ---------- OVERVIEW: TREN TOTAL & PTL ---------- */
+      defLegend('trend', 'trendLeg', [
+        { label: 'Total Unsur Biaya Operasi (Rp T)', color: C.pln },
+        { label: 'PTL (% dari total)', color: C.gold }
+      ]);
+      charts.trend = new Chart(el('trendUnsurChart'), {
+        type: 'bar',
+        plugins: [pointPulsePlugin],
+        data: {
+          labels: YRS,
+          datasets: [
+            { type: 'bar', order: 1, label: 'Total Unsur Biaya Operasi (Rp T)', data: TOT_UNS.map(v => +(v / 1e12).toFixed(3)), backgroundColor: C.pln, borderRadius: 3, yAxisID: 'y', maxBarThickness: 48 },
+            {
+              type: 'line', order: 0, label: 'PTL (% dari total)', data: PTL_SH.map(v => +v.toFixed(2)),
+              borderColor: C.gold, backgroundColor: C.gold + '22', yAxisID: 'y1', tension: .3, borderWidth: 2,
+              pointStyle: 'circle', pointRadius: 7, pointHoverRadius: 11, pointHitRadius: 14,
+              pointBackgroundColor: C.gold + '99', pointBorderColor: C.gold, pointBorderWidth: 1.5
+            }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+          transitions: { active: { animation: { duration: 180, easing: 'easeOutBack' } } },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              usePointStyle: true,
+              callbacks: {
+                labelPointStyle: ctx => ({ pointStyle: ctx.dataset.yAxisID === 'y' ? 'rect' : 'circle', rotation: 0 }),
+                label: c => c.dataset.yAxisID === 'y'
+                  ? c.dataset.label + ': Rp' + fN(c.raw, 2) + ' T'
+                  : c.dataset.label + ': ' + fN(c.raw, 2) + '%'
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false } },
+            y: { position: 'left', grid: { color: C.grid }, title: { display: true, text: 'Rp Triliun' } },
+            y1: { position: 'right', min: 92, max: 95, grid: { display: false }, title: { display: true, text: '% PTL' } }
+          }
+        }
+      });
+      legSet('trend');
 
-/* ---------- OVERVIEW: KOMPOSISI PER TAHUN (sortable, desc) ---------- */
-function renderUnsur(y){
-  const i = YRS.indexOf(String(y));
-  const list = [...UNS_KEYS].sort((a,b)=>UNS[b][i]-UNS[a][i]);
-  resetC('unsur');
-  charts.unsur = new Chart(el('unsurChart'),{
-    type:'bar',
-    data:{labels:list.map(k=>UNS_LABEL[k]),datasets:[{
-      label:'Rp Miliar '+y,
-      data:list.map(k=>+(UNS[k][i]/1e9).toFixed(2)),
-      backgroundColor:C.pln,borderRadius:3,maxBarThickness:22
-    }]},
-    options:{
-      indexAxis:'y',responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'Rp '+fN(c.raw,2)+' Miliar'}}},
-      scales:{x:{grid:{color:C.grid},title:{display:true,text:'Rp Miliar'}},y:{grid:{display:false}}}
-    }
-  });
-}
-el('unsurYear').addEventListener('change',e=>renderUnsur(e.target.value));
-renderUnsur(el('unsurYear').value);
+      /* ---------- OVERVIEW: KOMPOSISI PER TAHUN (sortable, desc) ---------- */
+      function renderUnsur(y) {
+        const i = YRS.indexOf(String(y));
+        const list = [...UNS_KEYS].sort((a, b) => UNS[b][i] - UNS[a][i]);
+        resetC('unsur');
+        charts.unsur = new Chart(el('unsurChart'), {
+          type: 'bar',
+          data: {
+            labels: list.map(k => UNS_LABEL[k]), datasets: [{
+              label: 'Rp Miliar ' + y,
+              data: list.map(k => +(UNS[k][i] / 1e9).toFixed(2)),
+              backgroundColor: C.pln, borderRadius: 3, maxBarThickness: 22
+            }]
+          },
+          options: {
+            indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => 'Rp' + fN(c.raw, 2) + ' Miliar' } } },
+            scales: { x: { grid: { color: C.grid }, min: 0, title: { display: true, text: 'Rp Miliar' } }, y: { grid: { display: false } } }
+          }
+        });
+      }
+      el('unsurYear').addEventListener('change', e => renderUnsur(e.target.value));
+      renderUnsur(el('unsurYear').value);
 
-/* ---------- OVERVIEW: PERTUMBUHAN 2026 vs 2025 (sorted desc) ---------- */
-(function(){
-  const list = UNS_KEYS.map(k=>({k,p:dif(UNS[k][4],UNS[k][3])})).sort((a,b)=>b.p-a.p);
-  const vals = list.map(x=>+x.p.toFixed(2));
-  charts.growth = new Chart(el('growthChart'),{
-    type:'bar',
-    data:{labels:list.map(x=>UNS_LABEL[x.k]),datasets:[{
-      label:'Pertumbuhan 2026 vs 2025 (%)',data:vals,
-      backgroundColor:vals.map(v=>v>0?C.red:C.greenL),borderRadius:3,maxBarThickness:22
-    }]},
-    options:{
-      indexAxis:'y',responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fS(c.raw,2)}}},
-      scales:{x:{grid:{color:C.grid},ticks:{callback:v=>v+'%'}},y:{grid:{display:false}}}
-    }
-  });
-})();
+      /* ---------- OVERVIEW: PERTUMBUHAN 2026 vs 2025 (sorted desc) ---------- */
+      (function () {
+        const list = UNS_KEYS.map(k => ({ k, p: dif(UNS[k][4], UNS[k][3]) })).sort((a, b) => b.p - a.p);
+        const vals = list.map(x => +x.p.toFixed(2));
+        charts.growth = new Chart(el('growthChart'), {
+          type: 'bar',
+          data: {
+            labels: list.map(x => UNS_LABEL[x.k]), datasets: [{
+              label: 'Pertumbuhan 2026 vs 2025 (%)', data: vals,
+              backgroundColor: vals.map(v => v > 0 ? C.red : C.greenL), borderRadius: 3, maxBarThickness: 22
+            }]
+          },
+          options: {
+            indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => fS(c.raw, 2) } } },
+            scales: { x: { grid: { color: C.grid }, ticks: { callback: v => v + '%' } }, y: { grid: { display: false } } }
+          }
+        });
+      })();
 
-/* ---------- OVERVIEW: BPP BULANAN (kronologis) ---------- */
-charts.monthlyBpp = new Chart(el('monthlyBppChart'),{
-  type:'line',
-  data:{labels:MONTHS,datasets:[2022,2023,2024,2025,2026].map(y=>({
-    label:String(y),data:BM[y],borderColor:BM_COLOR[y],backgroundColor:BM_COLOR[y]+'22',
-    borderWidth:y===2026?3:1.8,tension:.3,pointRadius:y===2026?4:2,spanGaps:false
-  }))},
-  options:{
-    responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
-    plugins:{legend:legendOpts,tooltip:{callbacks:{label:c=>c.dataset.label+': Rp '+fN(c.raw)+'/kWh'}}},
-    scales:{x:{grid:{display:false}},y:{grid:{color:C.grid},ticks:{callback:v=>fN(v)}}}
-  }
-});
+      /* ---------- OVERVIEW: BPP BULANAN (kronologis) ----------
+         Format, titik lingkaran, dan garis pandu mengikuti grafik "Akumulasi Pembayaran" (pajak.html) */
+      const monthlyGuidePlugin = {
+        id: 'monthlyGuide',
+        afterDatasetsDraw(chart) {
+          if (chart.canvas.id !== 'monthlyBppChart') return;
+          const act = (chart.tooltip && chart.tooltip.getActiveElements ? chart.tooltip.getActiveElements() : [])
+            .filter(e => chart.isDatasetVisible(e.datasetIndex) && e.element && !e.element.skip && Number.isFinite(e.element.y));
+          if (!act.length) return;
+          const { ctx, chartArea: a } = chart;
+          const titik = e => e.element.options.radius || 5;
+          // halo lembut di sekeliling titik aktif (efek zoom-in)
+          ctx.save();
+          act.forEach(e => {
+            const pt = e.element, col = chart.data.datasets[e.datasetIndex].borderColor, r = titik(e);
+            ctx.beginPath(); ctx.arc(pt.x, pt.y, r + 3.5, 0, Math.PI * 2);
+            ctx.fillStyle = col + '24'; ctx.fill();
+            ctx.lineWidth = 1.2; ctx.strokeStyle = col + '70'; ctx.stroke();
+          });
+          ctx.restore();
+          // garis putus-putus hijau tegak dari titik data teratas turun ke sumbu mendatar
+          ctx.save();
+          ctx.setLineDash([5, 4]); ctx.lineWidth = 1.6; ctx.strokeStyle = C.green;
+          [...new Set(act.map(e => Math.round(e.element.x)))].forEach(x => {
+            const gugus = act.filter(e => Math.abs(Math.round(e.element.x) - x) < 1);
+            const atas = Math.min(...gugus.map(e => e.element.y + titik(e) + 2));
+            ctx.beginPath(); ctx.moveTo(x, atas); ctx.lineTo(x, a.bottom); ctx.stroke();
+            ctx.save(); ctx.setLineDash([]); ctx.fillStyle = C.green;
+            ctx.beginPath(); ctx.arc(x, a.bottom, 2.8, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+          });
+          ctx.restore();
+        }
+      };
+      /* Mode interaksi: kursor tepat di titik lingkaran -> hanya titik itu;
+         kursor di area bulan yang sama (atas sampai bawah) -> semua titik bulan itu */
+      Chart.Interaction.modes.monthPoint = function (chart, e) {
+        const px = e.x, py = e.y;
+        if (px == null || py == null) return [];
+        const items = [];
+        chart.data.datasets.forEach((_, di) => {
+          if (!chart.isDatasetVisible(di)) return;
+          chart.getDatasetMeta(di).data.forEach((pt, i) => {
+            if (!pt || pt.skip || !Number.isFinite(pt.y)) return;
+            items.push({ element: pt, datasetIndex: di, index: i });
+          });
+        });
+        if (!items.length) return [];
+        // 1) tepat di titik lingkaran
+        let best = null, bestD = Infinity;
+        items.forEach(it => {
+          const d = Math.hypot(px - it.element.x, py - it.element.y);
+          const hit = (it.element.options.radius || 4) + 3;
+          if (d <= hit && d < bestD) { best = it; bestD = d; }
+        });
+        if (best) return [best];
+        // 2) di luar titik: semua titik pada bulan (kolom) terdekat
+        let col = items[0].index, colD = Infinity;
+        items.forEach(it => {
+          const d = Math.abs(px - it.element.x);
+          if (d < colD) { colD = d; col = it.index; }
+        });
+        return items.filter(it => it.index === col);
+      };
 
-/* ---------- OVERVIEW: TABEL UNSUR (sortable, initial desc 2026) ---------- */
-(function(){
-  const tb = document.querySelector('#unsurTable tbody');
-  const rows = [
-    {n:'Pembelian TL (PTL)', arr:PTL, cls:'unit-name'},
-    ...UNS_KEYS.map(k=>({n:UNS_LABEL[k], arr:UNS[k]}))
-  ].sort((a,b)=>b.arr[4]-a.arr[4]);
-  rows.forEach(r=>{
-    const d = r.arr[4]-r.arr[3];
-    tb.insertAdjacentHTML('beforeend',
-      `<tr><td><span class="unit-name">${r.n}</span></td>`+
-      r.arr.map((v,i)=>`<td>${fN(v/1e9,2)}</td><td>${fN(pc(v,TOT_UNS[i]),2)}%</td>`).join('')+
-      `<td class="${d>0?'neg':'pos'}">${d<0?'('+fN(-d/1e9,2)+')':fN(d/1e9,2)}</td>`+
-      `<td class="${d>0?'neg':'pos'}">${fS(dif(r.arr[4],r.arr[3]),2)}</td></tr>`);
-  });
-  const dt = TOT_UNS[4]-TOT_UNS[3];
-  el('unsurFoot').innerHTML =
-    `<tr class="total"><td>TOTAL UNSUR BIAYA OPERASI</td>`+
-    TOT_UNS.map((v,i)=>`<td>${fN(v/1e9,2)}</td><td>${fN(100,2)}%</td>`).join('')+
-    `<td>${dt<0?'('+fN(-dt/1e9,2)+')':fN(dt/1e9,2)}</td><td>${fS(dif(TOT_UNS[4],TOT_UNS[3]),2)}</td></tr>`;
-})();
+      /* Ikon titik lingkaran (putih, cincin warna seri) untuk pop-up label */
+      const dotIcon = {};
+      const monthlyDot = color => {
+        if (!dotIcon[color]) {
+          const img = new Image(10, 10);
+          img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><circle cx="5" cy="5" r="4" fill="#FFFFFF" stroke="${color}" stroke-width="2"/></svg>`);
+          dotIcon[color] = img;
+        }
+        return dotIcon[color];
+      };
+      defLegend('monthlyBpp', 'monthlyBppLeg', [2022, 2023, 2024, 2025, 2026].map(y => ({ label: String(y), color: BM_COLOR[y], dot: true })));
+      charts.monthlyBpp = new Chart(el('monthlyBppChart'), {
+        type: 'line',
+        data: {
+          labels: MONTHS, datasets: [2022, 2023, 2024, 2025, 2026].map(y => ({
+            label: String(y), data: BM[y],
+            borderColor: BM_COLOR[y], backgroundColor: BM_COLOR[y] + '22', pointBackgroundColor: '#FFFFFF',
+            borderWidth: y === 2026 ? 3 : 2, fill: false, tension: .35,
+            pointRadius: y === 2026 ? 5 : 4, pointHoverRadius: 8, pointHitRadius: 18,
+            pointBorderColor: BM_COLOR[y], pointBorderWidth: 2, pointHoverBorderWidth: 2.5, spanGaps: false
+          }))
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          interaction: { mode: 'monthPoint', intersect: false },
+          transitions: { active: { animation: { duration: 180, easing: 'easeOutBack' } } },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              mode: 'monthPoint', intersect: false, position: 'nearest',
+              displayColors: true, usePointStyle: true, boxWidth: 10, boxHeight: 10, boxPadding: 4,
+              filter: c => c.raw !== null,
+              itemSort: (a, b) => b.datasetIndex - a.datasetIndex,   // tahun termuda -> tertua
+              callbacks: {
+                label: c => c.dataset.label + ': Rp' + fN(c.raw) + '/kWh',
+                labelPointStyle: c => ({ pointStyle: monthlyDot(c.dataset.borderColor), rotation: 0 })
+              }
+            }
+          },
+          scales: { x: { grid: { display: false } }, y: { grid: { color: C.grid }, ticks: { callback: v => fN(v) } } }
+        },
+        plugins: [monthlyGuidePlugin]
+      });
+      legSet('monthlyBpp');
 
-/* ---------- OVERVIEW: TABEL PTL (sortable, desc 2026) ---------- */
-(function(){
-  const tb = document.querySelector('#ptlTable tbody');
-  const rows = ['psa','ip','ipp'].map(k=>({n:UNS_LABEL[k]?UNS_LABEL[k]:k, arr:UNS[k]}));
-  rows[0].n='Pembelian TL PSA'; rows[1].n='Pembelian TL IP'; rows[2].n='Pembelian TL IPP';
-  rows.sort((a,b)=>b.arr[4]-a.arr[4]).forEach(r=>{
-    const d = r.arr[4]-r.arr[3];
-    tb.insertAdjacentHTML('beforeend',
-      `<tr><td><span class="unit-name">${r.n}</span></td>`+
-      r.arr.map((v,i)=>`<td>${v<0?'('+fN(-v/1e9,2)+')':fN(v/1e9,2)}</td><td>${fN(pc(v,TOT_UNS[i]),2)}%</td>`).join('')+
-      `<td class="${d>0?'neg':'pos'}">${d<0?'('+fN(-d/1e9,2)+')':fN(d/1e9,2)}</td>`+
-      `<td class="${d>0?'neg':'pos'}">${fS(dif(r.arr[4],r.arr[3]),2)}</td></tr>`);
-  });
-})();
+      /* ---------- OVERVIEW: STACKED BAR PER TAHUN (Unsur & PTL) ---------- */
+      const STK_COL = {
+        psa: '#0B2E4F', ip: '#2877A8', ipp: '#159A98', sewa: '#C9A227', hsd: '#B23A2E', mat: '#7656A6',
+        jasa: '#1E7A4C', kep: '#B8872F', peny: '#6B7280', niaga: '#4B7BA8', umum: '#8B5E34'
+      };
 
-/* ---------- OVERVIEW: TABEL BPP BULANAN (tahun terbaru di atas) ---------- */
-(function(){
-  const tb = document.querySelector('#monthlyTable tbody');
-  [2026,2025,2024,2023,2022].forEach(y=>{
-    tb.insertAdjacentHTML('beforeend',
-      `<tr><td><span class="unit-name">${y}</span></td>`+
-      BM[y].map(x=>`<td>${x!==null?fN(x):'—'}</td>`).join('')+`</tr>`);
-  });
-})();
+      function buildStack(cfg) {
+        let order = YRS.map((_, i) => i);
+        const key = cfg.key;
+        defLegend(key, cfg.legId, cfg.series.map(s => ({ label: s.n, color: s.c })));
+        const selMap = { all: -1 };
+        cfg.series.forEach((s, j) => { selMap[s.k] = j; });
+        const sel = el(cfg.selId);
+        sel.insertAdjacentHTML('beforeend', '<option value="all" selected>Semua parameter</option>');
+        cfg.series.forEach(s => sel.insertAdjacentHTML('beforeend', `<option value="${s.k}">${s.n}</option>`));
+        charts[key] = new Chart(el(cfg.canvasId), {
+          type: 'bar',
+          plugins: [totalLabelPlugin],
+          data: { labels: [], datasets: cfg.series.map(s => ({ label: s.n, data: [], backgroundColor: s.c, stack: 's', borderRadius: 0, maxBarThickness: 30 })) },
+          options: {
+            indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+            layout: { padding: { right: 88 } },
+            plugins: {
+              legend: { display: false },
+              totalLabel: { fmt: v => 'Rp' + fN(v, 2) + ' M' },
+              tooltip: {
+                ...TIP, callbacks: {
+                  label: c => {
+                    const i = order[c.dataIndex];
+                    const v = cfg.series[c.datasetIndex].vals[i];
+                    return `${c.dataset.label}: Rp ${fN(v / 1e9, 2)} M (${fN(pc(v, cfg.base[i]), 2)}%)`;
+                  },
+                  footer: items => {
+                    const p = items[0].dataIndex;      // posisi pada sumbu (sudah diurutkan)
+                    const i = order[p];                 // indeks tahun aslinya
+                    const t = rowTot(charts[key], p);
+                    return 'Total: Rp' + fN(t, 2) + ' M' + (cfg.shareText ? ' — ' + fN(pc(t, cfg.base[i] / 1e9), 2) + '% ' + cfg.shareText : '');
+                  }
+                }
+              }
+            },
+            scales: {
+              x: { stacked: true, min: 0, grid: { color: C.grid }, ticks: { callback: v => fN(v) }, title: { display: true, text: 'Rp Miliar' } },
+              y: { stacked: true, grid: { display: false } }
+            }
+          }
+        });
+        function render(k) {
+          legParam(key, selMap, k);
+          const val = i => k === 'all' ? cfg.total[i] : cfg.series.find(s => s.k === k).vals[i];
+          order = YRS.map((_, i) => i).sort((a, b) => val(b) - val(a));
+          const ch = charts[key];
+          ch.data.labels = order.map(i => `${YRS[i]}  (Rp${fN(cfg.total[i] / 1e12, 2)} T)`);
+          cfg.series.forEach((s, j) => { ch.data.datasets[j].data = order.map(i => +(s.vals[i] / 1e9).toFixed(2)); });
+          legSet(key);
+        }
+        sel.addEventListener('change', e => render(e.target.value));
+        render('all');
+      }
 
-/* =====================================================
-   DATA 02 — BPP PER UNIT (Rupiah penuh)
-   Indeks 0 = GABUNGAN, 1 = KANTOR UID, 2 = KDS, 3 = SKA,
-   4 = YGK, 5 = MGL, 6 = PWK, 7 = TGL, 8 = SMG, 9 = SLT,
-   10 = KLT, 11 = PKL, 12 = CLP, 13 = GBO, 14 = SKH, 15 = UP2D
-   ===================================================== */
-const UN = ['GABUNGAN','KANTOR UID','KDS','SKA','YGK','MGL','PWK','TGL','SMG','SLT','KLT','PKL','CLP','GBO','SKH','UP2D'];
-const UD = {
-  psa:  [45791471877518,0,6600294732426,5003072156119,1522219944076,2243835437372,3214925667495,4628449450782,7173857090301,2030868055586,2282465072866,2164731237995,3106164153713,3275171101629,2545417777158,0],
-  ip:   [135236386953,0,50331446531,0,0,0,32805411595,0,0,0,0,11060804862,4827107635,4893655907,31317960423,0],
-  ipp:  [41767491860,0,0,-3187201582,916783650,0,30945938040,112221576,5094479966,548765414,0,7112727669,223777127,0,0,0],
-  sewa: [16439515471,8312395687,648769386,716201886,225898875,712455636,738154908,881036886,772395636,607560636,600068136,360308136,536381886,427305016,421062761,479520000],
-  hsd:  [3742834953,0,3742834953,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  mat:  [34254770717,0,1324006349,2963539107,806036810,1655662351,1093904211,5738231576,7276471995,2710138902,4068174495,541502740,1507108973,1528938236,2330432972,710622000],
-  jasa: [695420954429,57616467357,59029764304,47330343946,11094647662,48855240158,46651730160,50584155698,69547608888,27611751955,33543948838,34892896271,50275759321,32419349266,38608251975,87359038630],
-  kep:  [703596041979,96893113562,50332377178,53773258720,25293362864,49851377688,47050032018,61389770617,56617648174,32266904439,46386746015,35721038592,42505765156,32115275364,42266677641,31132693951],
-  peny: [1020760105016,23124008289,114254720261,86788246575,37812843911,73039554891,94283071540,103129189543,117618125104,40181965344,48702704914,55782586167,78047669525,47953650961,52332859138,47708908853],
-  niaga:[310860892825,5867468997,38588737850,19157749400,6183595067,27735948292,24965755011,33104450999,39343408849,12558108382,16997022989,16674265919,28168242415,22568362742,18947775913,0],
-  umum: [57424012163,18149551384,3504796756,3132728725,727376052,3019346435,3453385295,4502809975,4582274372,1814426379,2342980420,2945314488,2720032881,1973895953,2251314565,2303778483],
-  pinj: [428590184445,428590184445,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  total:[49239565068329,638553189721,6922052185994,5213747022896,1605280488967,2448705022823,3496913050273,4887891317652,7474709503285,2149167677037,2435106718673,2329822682839,3314975998632,3419051535074,2733894112546,169694561917],
-  kwh:  [29217889596,0,4033087650,3186776327,989113700,1436188256,2099089437,2803754627,4599629681,1331443159,1483824463,1580349538,1996837482,2009299895,1668495381,0],
-  bppF: [1685,null,1716,1636,1623,1705,1666,1743,1625,1614,1641,1474,1660,1702,1639,null],
-  bppN: [118.01,null,79.78,66.11,83.97,142.65,134.34,92.53,65.41,88.85,102.87,104.47,104.57,71.61,112.96,null]
-};
+      buildStack({
+        key: 'unsurStk', canvasId: 'unsurStkChart', legId: 'unsurStkLeg', selId: 'unsurStkSort',
+        total: TOT_UNS, base: TOT_UNS, shareText: null,
+        series: UNS_KEYS.map(k => ({ k, n: UNS_LABEL[k], c: STK_COL[k], vals: UNS[k] }))
+      });
+      buildStack({
+        key: 'ptlStk', canvasId: 'ptlStkChart', legId: 'ptlStkLeg', selId: 'ptlStkSort',
+        total: PTL, base: TOT_UNS, shareText: 'dari total unsur',
+        series: ['psa', 'ip', 'ipp'].map(k => ({ k, n: UNS_LABEL[k], c: STK_COL[k], vals: UNS[k] }))
+      });
 
-/* Komponen penyusun dalam urutan kolom Keterangan (subtotal dikeluarkan) */
-const LEAF = [
-  {k:'psa',  n:'Pembelian TL PSA', c:'#0B2E4F'},
-  {k:'ip',   n:'Pembelian TL IP',  c:'#2877A8'},
-  {k:'ipp',  n:'Pembelian TL IPP', c:'#159A98'},
-  {k:'sewa', n:'Sewa',             c:'#C9A227'},
-  {k:'hsd',  n:'BBM HSD',          c:'#B23A2E'},
-  {k:'mat',  n:'Pemakaian Material', c:'#7656A6'},
-  {k:'jasa', n:'Jasa Borong',      c:'#1E7A4C'},
-  {k:'kep',  n:'Kepegawaian',      c:'#B8872F'},
-  {k:'peny', n:'Penyusutan',       c:'#6B7280'},
-  {k:'niaga',n:'Adm Niaga',        c:'#4B7BA8'},
-  {k:'umum', n:'Adm Umum',         c:'#8B5E34'},
-  {k:'pinj', n:'Beban Pinjaman',   c:'#A0526D'}
-];
-const LKEYS = LEAF.map(l=>l.k);
+      /* =====================================================
+         DATA 02 — BPP PER UNIT (Rupiah penuh)
+         Indeks 0 = GABUNGAN, 1 = KANTOR UID, 2 = KDS, 3 = SKA,
+         4 = YGK, 5 = MGL, 6 = PWK, 7 = TGL, 8 = SMG, 9 = SLT,
+         10 = KLT, 11 = PKL, 12 = CLP, 13 = GBO, 14 = SKH, 15 = UP2D
+         ===================================================== */
+      const UN = ['GABUNGAN', 'KANTOR UID', 'KDS', 'SKA', 'YGK', 'MGL', 'PWK', 'TGL', 'SMG', 'SLT', 'KLT', 'PKL', 'CLP', 'GBO', 'SKH', 'UP2D'];
+      const UD = {
+        psa: [45791471877518, 0, 6600294732426, 5003072156119, 1522219944076, 2243835437372, 3214925667495, 4628449450782, 7173857090301, 2030868055586, 2282465072866, 2164731237995, 3106164153713, 3275171101629, 2545417777158, 0],
+        ip: [135236386953, 0, 50331446531, 0, 0, 0, 32805411595, 0, 0, 0, 0, 11060804862, 4827107635, 4893655907, 31317960423, 0],
+        ipp: [41767491860, 0, 0, -3187201582, 916783650, 0, 30945938040, 112221576, 5094479966, 548765414, 0, 7112727669, 223777127, 0, 0, 0],
+        sewa: [16439515471, 8312395687, 648769386, 716201886, 225898875, 712455636, 738154908, 881036886, 772395636, 607560636, 600068136, 360308136, 536381886, 427305016, 421062761, 479520000],
+        hsd: [3742834953, 0, 3742834953, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        mat: [34254770717, 0, 1324006349, 2963539107, 806036810, 1655662351, 1093904211, 5738231576, 7276471995, 2710138902, 4068174495, 541502740, 1507108973, 1528938236, 2330432972, 710622000],
+        jasa: [695420954429, 57616467357, 59029764304, 47330343946, 11094647662, 48855240158, 46651730160, 50584155698, 69547608888, 27611751955, 33543948838, 34892896271, 50275759321, 32419349266, 38608251975, 87359038630],
+        kep: [703596041979, 96893113562, 50332377178, 53773258720, 25293362864, 49851377688, 47050032018, 61389770617, 56617648174, 32266904439, 46386746015, 35721038592, 42505765156, 32115275364, 42266677641, 31132693951],
+        peny: [1020760105016, 23124008289, 114254720261, 86788246575, 37812843911, 73039554891, 94283071540, 103129189543, 117618125104, 40181965344, 48702704914, 55782586167, 78047669525, 47953650961, 52332859138, 47708908853],
+        niaga: [310860892825, 5867468997, 38588737850, 19157749400, 6183595067, 27735948292, 24965755011, 33104450999, 39343408849, 12558108382, 16997022989, 16674265919, 28168242415, 22568362742, 18947775913, 0],
+        umum: [57424012163, 18149551384, 3504796756, 3132728725, 727376052, 3019346435, 3453385295, 4502809975, 4582274372, 1814426379, 2342980420, 2945314488, 2720032881, 1973895953, 2251314565, 2303778483],
+        pinj: [428590184445, 428590184445, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        total: [49239565068329, 638553189721, 6922052185994, 5213747022896, 1605280488967, 2448705022823, 3496913050273, 4887891317652, 7474709503285, 2149167677037, 2435106718673, 2329822682839, 3314975998632, 3419051535074, 2733894112546, 169694561917],
+        kwh: [29217889596, 0, 4033087650, 3186776327, 989113700, 1436188256, 2099089437, 2803754627, 4599629681, 1331443159, 1483824463, 1580349538, 1996837482, 2009299895, 1668495381, 0],
+        bppF: [1685, null, 1716, 1636, 1623, 1705, 1666, 1743, 1625, 1614, 1641, 1474, 1660, 1702, 1639, null],
+        bppN: [118.01, null, 79.78, 66.11, 83.97, 142.65, 134.34, 92.53, 65.41, 88.85, 102.87, 104.47, 104.57, 71.61, 112.96, null]
+      };
 
-const mkUnit = (i) => {
-  const o = {
-    name: UN[i],
-    total: UD.total[i]/1e9,
-    kwh: UD.kwh[i] ? UD.kwh[i]/1e6 : null,
-    bppF: UD.bppF[i],
-    bppN: UD.bppN[i]
-  };
-  LKEYS.forEach(k=>{ o[k] = (UD[k][i]||0)/1e9; });
-  return o;
-};
-const G = mkUnit(0);
-const U = UN.slice(1).map((_,j)=>mkUnit(j+1)).sort((a,b)=>b.total-a.total);
+      /* Komponen penyusun dalam urutan kolom Keterangan (subtotal dikeluarkan) */
+      const LEAF = [
+        { k: 'psa', n: 'Pembelian TL PSA', c: '#0B2E4F' },
+        { k: 'ip', n: 'Pembelian TL IP', c: '#2877A8' },
+        { k: 'ipp', n: 'Pembelian TL IPP', c: '#159A98' },
+        { k: 'sewa', n: 'Sewa', c: '#C9A227' },
+        { k: 'hsd', n: 'BBM HSD', c: '#B23A2E' },
+        { k: 'mat', n: 'Pemakaian Material', c: '#7656A6' },
+        { k: 'jasa', n: 'Jasa Borong', c: '#1E7A4C' },
+        { k: 'kep', n: 'Kepegawaian', c: '#B8872F' },
+        { k: 'peny', n: 'Penyusutan', c: '#6B7280' },
+        { k: 'niaga', n: 'Adm Niaga', c: '#4B7BA8' },
+        { k: 'umum', n: 'Adm Umum', c: '#8B5E34' },
+        { k: 'pinj', n: 'Beban Pinjaman', c: '#A0526D' }
+      ];
+      const LKEYS = LEAF.map(l => l.k);
 
-/* ---------- UNIT: TOTAL BIAYA (stacked, legenda kustom + sort dropdown) ---------- */
-charts.bppTot = new Chart(el('bppTotChart'),{
-  type:'bar',
-  data:{
-    labels: U.map(u=>`${u.name}  (Rp ${fN(u.total,0)} M)`),
-    datasets: LEAF.map(l=>({
-      label:l.n,
-      data:U.map(u=>+u[l.k].toFixed(2)),
-      backgroundColor:l.c,stack:'s',borderRadius:0,maxBarThickness:30
-    }))
-  },
-  options:{
-    indexAxis:'y',responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': Rp '+fN(c.raw,2)+' M'}}},
-    scales:{
-      x:{stacked:true,grid:{color:C.grid},ticks:{callback:v=>fN(v)},title:{display:true,text:'Rp Miliar'}},
-      y:{stacked:true,grid:{display:false}}
-    }
-  }
-});
+      const mkUnit = (i) => {
+        const o = {
+          name: UN[i],
+          total: UD.total[i] / 1e9,
+          kwh: UD.kwh[i] ? UD.kwh[i] / 1e6 : null,
+          bppF: UD.bppF[i],
+          bppN: UD.bppN[i]
+        };
+        LKEYS.forEach(k => { o[k] = (UD[k][i] || 0) / 1e9; });
+        return o;
+      };
+      const G = mkUnit(0);
+      const U = UN.slice(1).map((_, j) => mkUnit(j + 1)).sort((a, b) => b.total - a.total);
 
-/* Dropdown "Urutkan Berdasarkan" */
-const totSortEl = el('bppTotSort');
-totSortEl.insertAdjacentHTML('beforeend','<option value="total">Total Biaya (semua komponen)</option>');
-LEAF.forEach(l=>totSortEl.insertAdjacentHTML('beforeend',`<option value="${l.k}">${l.n}</option>`));
+      /* ---------- UNIT: TOTAL BIAYA (stacked, legend HTML + dropdown Urutkan) ---------- */
+      defLegend('bppTot', 'bppTotLeg', LEAF.map(l => ({ label: l.n, color: l.c })));
+      charts.bppTot = new Chart(el('bppTotChart'), {
+        type: 'bar',
+        plugins: [totalLabelPlugin],
+        data: {
+          labels: U.map(u => `${u.name}  (Rp${fN(u.total, 0)} M)`),
+          datasets: LEAF.map(l => ({
+            label: l.n,
+            data: U.map(u => +u[l.k].toFixed(2)),
+            backgroundColor: l.c, stack: 's', borderRadius: 0, maxBarThickness: 30
+          }))
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          layout: { padding: { right: 92 } },
+          plugins: {
+            legend: { display: false },
+            totalLabel: { fmt: v => 'Rp' + fN(v, 2) + ' M' },
+            tooltip: {
+              ...TIP, callbacks: {
+                label: c => c.dataset.label + ': Rp' + fN(c.raw, 2) + ' M (' + fN(pc(c.raw, rowFull(charts.bppTot, c.dataIndex)), 2) + '%)',
+                footer: items => {
+                  const t = rowTot(charts.bppTot, items[0].dataIndex);
+                  return 'Total: Rp' + fN(t, 2) + ' M — ' + fN(pc(t, G.total), 2) + '% dari total biaya gabungan';
+                }
+              }
+            }
+          },
+          scales: {
+            x: { stacked: true, min: 0, grid: { color: C.grid }, ticks: { callback: v => fN(v) }, title: { display: true, text: 'Rp Miliar' } },
+            y: { stacked: true, grid: { display: false } }
+          }
+        }
+      });
 
-/* Legenda kustom: klik untuk menampilkan/menyembunyikan komponen */
-function buildTotLegend(){
-  const box = el('bppTotLegend'); box.innerHTML='';
-  LEAF.forEach((l,j)=>{
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.innerHTML = `<i class="sw" style="background:${l.c}"></i>${l.n}`;
-    b.addEventListener('click',()=>{
-      const ch = charts.bppTot;
-      ch.setDatasetVisibility(j, !ch.isDatasetVisible(j));
-      ch.update();
-      syncTotLegend();
-    });
-    box.appendChild(b);
-  });
-}
-function syncTotLegend(){
-  const ch = charts.bppTot;
-  [...el('bppTotLegend').children].forEach((b,j)=>b.classList.toggle('off', !ch.isDatasetVisible(j)));
-}
-/* Urutkan unit dan tampilkan hanya komponen yang dipilih */
-function renderBppTot(key){
-  const ch = charts.bppTot;
-  const list = [...U].sort((a,b)=>b[key]-a[key]);
-  ch.data.labels = list.map(u=>`${u.name}  (Rp ${fN(u.total,0)} M)`);
-  LEAF.forEach((l,j)=>{
-    ch.data.datasets[j].data = list.map(u=>+u[l.k].toFixed(2));
-    ch.setDatasetVisibility(j, key==='total' || l.k===key);
-  });
-  ch.update();
-  syncTotLegend();
-}
-totSortEl.addEventListener('change',e=>renderBppTot(e.target.value));
-buildTotLegend();
-renderBppTot('total');
+      /* Dropdown "Urutkan berdasarkan:" */
+      const TOT_MAP = { all: -1 };
+      LEAF.forEach((l, j) => { TOT_MAP[l.k] = j; });
+      const totSortEl = el('bppTotSort');
+      totSortEl.insertAdjacentHTML('beforeend', '<option value="all" selected>Semua parameter</option>');
+      LEAF.forEach(l => totSortEl.insertAdjacentHTML('beforeend', `<option value="${l.k}">${l.n}</option>`));
 
-/* ---------- UNIT: PORSI 100% (Keterangan order, sama dengan Total Biaya) ---------- */
-charts.bppPorsi = new Chart(el('bppPorsiChart'),{
-  type:'bar',
-  data:{
-    labels: U.map(u=>u.name),
-    datasets: LEAF.map(l=>({
-      label:l.n,
-      data:U.map(u=>u.total ? +(u[l.k]/u.total*100).toFixed(2) : 0),
-      backgroundColor:l.c,stack:'p',borderRadius:0,maxBarThickness:30
-    }))
-  },
-  options:{
-    indexAxis:'y',responsive:true,maintainAspectRatio:false,
-    plugins:{legend:legendOpts,tooltip:{callbacks:{label:c=>c.dataset.label+': '+fN(c.raw,2)+'%'}}},
-    scales:{
-      x:{stacked:true,min:0,max:100,grid:{color:C.grid},ticks:{callback:v=>v+'%'}},
-      y:{stacked:true,grid:{display:false}}
-    }
-  }
-});
+      function renderBppTot(key) {
+        legParam('bppTot', TOT_MAP, key);
+        const kk = key === 'all' ? 'total' : key;
+        const list = [...U].sort((a, b) => b[kk] - a[kk]);
+        const ch = charts.bppTot;
+        ch.data.labels = list.map(u => `${u.name}  (Rp${fN(u.total, 0)} M)`);
+        LEAF.forEach((l, j) => { ch.data.datasets[j].data = list.map(u => +u[l.k].toFixed(2)); });
+        legSet('bppTot');
+      }
+      totSortEl.addEventListener('change', e => renderBppTot(e.target.value));
+      renderBppTot(totSortEl.value);
 
-/* ---------- UNIT: BPP (sortable, desc) ---------- */
-function renderBppUnit(metric){
-  const key = metric==='bn' ? 'bppN' : 'bppF';
-  const list = U.filter(u=>u[key]!=null).sort((a,b)=>b[key]-a[key]);
-  const base = G[key];
-  resetC('bppUnit');
-  charts.bppUnit = new Chart(el('bppUnitChart'),{
-    type:'bar',
-    data:{labels:list.map(u=>u.name),datasets:[{
-      label: key==='bppN' ? 'BPP Non PSA (Rp/kWh)' : 'BPP Full PSA (Rp/kWh)',
-      data:list.map(u=>u[key]),
-      backgroundColor:list.map(u=>u[key]>base?C.gold:C.teal),
-      borderRadius:3,maxBarThickness:22
-    }]},
-    options:{
-      indexAxis:'y',responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': Rp '+fN(c.raw,2)+'/kWh'}}},
-      scales:{x:{grid:{color:C.grid},title:{display:true,text:'Rp/kWh'}},y:{grid:{display:false}}}
-    }
-  });
-}
-el('bppMetric').addEventListener('change',e=>renderBppUnit(e.target.value));
-renderBppUnit(el('bppMetric').value);
+      /* ---------- UNIT: PORSI 100% (Keterangan order, sama dengan Total Biaya) ---------- */
+      defLegend('bppPorsi', 'bppPorsiLeg', LEAF.map(l => ({ label: l.n, color: l.c })));
+      charts.bppPorsi = new Chart(el('bppPorsiChart'), {
+        type: 'bar',
+        data: {
+          labels: U.map(u => u.name),
+          datasets: LEAF.map(l => ({
+            label: l.n,
+            data: U.map(u => u.total ? +(u[l.k] / u.total * 100).toFixed(2) : 0),
+            backgroundColor: l.c, stack: 'p', borderRadius: 0, maxBarThickness: 30
+          }))
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.dataset.label + ': ' + fN(c.raw, 2) + '%' } } },
+          scales: {
+            x: { stacked: true, min: 0, max: 100, grid: { color: C.grid }, ticks: { callback: v => v + '%' } },
+            y: { stacked: true, grid: { display: false } }
+          }
+        }
+      });
+      legSet('bppPorsi');
 
-/* ---------- UNIT: ENERGI (sorted desc) ---------- */
-(function(){
-  const list = U.filter(u=>u.kwh!=null).sort((a,b)=>b.kwh-a.kwh);
-  charts.uKwh = new Chart(el('unitKwhChart'),{
-    type:'bar',
-    data:{labels:list.map(u=>u.name),datasets:[{
-      label:'Energi (GWh)',data:list.map(u=>+u.kwh.toFixed(2)),backgroundColor:C.greenL,borderRadius:3,maxBarThickness:22
-    }]},
-    options:{
-      indexAxis:'y',responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'Energi: '+fN(c.raw,2)+' GWh'}}},
-      scales:{x:{grid:{color:C.grid},ticks:{callback:v=>fN(v)}},y:{grid:{display:false}}}
-    }
-  });
-})();
+      /* ---------- UNIT: BPP (sortable, desc) ---------- */
+      function renderBppUnit(metric) {
+        const key = metric === 'bn' ? 'bppN' : 'bppF';
+        const list = U.filter(u => u[key] != null).sort((a, b) => b[key] - a[key]);
+        const base = G[key];
+        resetC('bppUnit');
+        charts.bppUnit = new Chart(el('bppUnitChart'), {
+          type: 'bar',
+          data: {
+            labels: list.map(u => u.name), datasets: [{
+              label: key === 'bppN' ? 'BPP Non PSA (Rp/kWh)' : 'BPP Full PSA (Rp/kWh)',
+              data: list.map(u => u[key]),
+              backgroundColor: list.map(u => u[key] > base ? C.gold : C.teal),
+              borderRadius: 3, maxBarThickness: 22
+            }]
+          },
+          options: {
+            indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.dataset.label + ': Rp' + fN(c.raw, 2) + '/kWh' } } },
+            scales: { x: { grid: { color: C.grid }, min: 0, title: { display: true, text: 'Rp/kWh' } }, y: { grid: { display: false } } }
+          }
+        });
+      }
+      el('bppMetric').addEventListener('change', e => renderBppUnit(e.target.value));
+      renderBppUnit(el('bppMetric').value);
 
-/* ---------- UNIT: PORSI ENERGI & PORSI BIAYA (sorted by energi desc) ---------- */
-(function(){
-  const list = U.filter(u=>u.kwh!=null).sort((a,b)=>b.kwh-a.kwh);
-  charts.shareKwh = new Chart(el('shareKwhChart'),{
-    type:'bar',
-    data:{labels:list.map(u=>u.name),datasets:[
-      {label:'Porsi Energi (%)',data:list.map(u=>+pc(u.kwh,G.kwh).toFixed(2)),backgroundColor:C.greenL,borderRadius:3,maxBarThickness:14},
-      {label:'Porsi Biaya (%)',data:list.map(u=>+pc(u.total,G.total).toFixed(2)),backgroundColor:C.pln,borderRadius:3,maxBarThickness:14}
-    ]},
-    options:{
-      indexAxis:'y',responsive:true,maintainAspectRatio:false,
-      plugins:{legend:legendOpts,tooltip:{callbacks:{label:c=>c.dataset.label+': '+fN(c.raw,2)+'%'}}},
-      scales:{x:{grid:{color:C.grid},min:0,ticks:{callback:v=>v+'%'}},y:{grid:{display:false}}}
-    }
-  });
-})();
+      /* ---------- UNIT: ENERGI (sorted desc) ---------- */
+      (function () {
+        const list = U.filter(u => u.kwh != null).sort((a, b) => b.kwh - a.kwh);
+        charts.uKwh = new Chart(el('unitKwhChart'), {
+          type: 'bar',
+          data: {
+            labels: list.map(u => u.name), datasets: [{
+              label: 'Energi (GWh)', data: list.map(u => +u.kwh.toFixed(2)), backgroundColor: C.greenL, borderRadius: 3, maxBarThickness: 22
+            }]
+          },
+          options: {
+            indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => 'Energi: ' + fN(c.raw, 2) + ' GWh' } } },
+            scales: { x: { grid: { color: C.grid }, min: 0, ticks: { callback: v => fN(v) } }, y: { grid: { display: false } } }
+          }
+        });
+      })();
 
-/* ---------- UNIT: TABEL KOMPONEN (desc by total) ---------- */
-(function(){
-  const tb = document.querySelector('#komponenTable tbody');
-  const f = v => (v ? fN(v,2) : '–');
-  U.forEach(u=>{
-    const pem = u.mat+u.jasa;
-    const adm = u.niaga+u.umum;
-    tb.insertAdjacentHTML('beforeend',
-      `<tr><td><span class="unit-name">${u.name}</span></td>`+
-      `<td>${f(u.psa)}</td><td>${f(u.ip)}</td><td>${f(u.ipp)}</td><td>${f(u.sewa)}</td><td>${f(u.hsd)}</td>`+
-      `<td>${f(pem)}</td><td>${f(u.kep)}</td><td>${f(u.peny)}</td><td>${f(adm)}</td><td>${f(u.pinj)}</td>`+
-      `<td>${f(u.total)}</td></tr>`);
-  });
-  const pemG = G.mat+G.jasa, admG = G.niaga+G.umum;
-  el('komponenFoot').innerHTML =
-    `<tr class="total"><td>GABUNGAN</td>`+
-    `<td>${f(G.psa)}</td><td>${f(G.ip)}</td><td>${f(G.ipp)}</td><td>${f(G.sewa)}</td><td>${f(G.hsd)}</td>`+
-    `<td>${f(pemG)}</td><td>${f(G.kep)}</td><td>${f(G.peny)}</td><td>${f(admG)}</td><td>${f(G.pinj)}</td>`+
-    `<td>${f(G.total)}</td></tr>`;
-})();
+      /* ---------- UNIT: PORSI ENERGI & PORSI BIAYA (sorted by energi desc) ---------- */
+      (function () {
+        const list = U.filter(u => u.kwh != null).sort((a, b) => b.kwh - a.kwh);
+        defLegend('shareKwh', 'shareKwhLeg', [
+          { label: 'Porsi Energi (%)', color: C.greenL },
+          { label: 'Porsi Biaya (%)', color: C.pln }
+        ]);
+        charts.shareKwh = new Chart(el('shareKwhChart'), {
+          type: 'bar',
+          data: {
+            labels: list.map(u => u.name), datasets: [
+              { label: 'Porsi Energi (%)', data: list.map(u => +pc(u.kwh, G.kwh).toFixed(2)), backgroundColor: C.greenL, borderRadius: 3, maxBarThickness: 14 },
+              { label: 'Porsi Biaya (%)', data: list.map(u => +pc(u.total, G.total).toFixed(2)), backgroundColor: C.pln, borderRadius: 3, maxBarThickness: 14 }
+            ]
+          },
+          options: {
+            indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.dataset.label + ': ' + fN(c.raw, 2) + '%' } } },
+            scales: { x: { grid: { color: C.grid }, min: 0, ticks: { callback: v => v + '%' } }, y: { grid: { display: false } } }
+          }
+        });
+        legSet('shareKwh');
+      })();
 
-/* ---------- UNIT: TABEL DETAIL (desc by total) ---------- */
-(function(){
-  const tb = document.querySelector('#unitDetailTable tbody');
-  U.forEach(u=>{
-    const sel = u.bppF==null ? '–' : ((u.bppF-G.bppF>0?'+':'')+fN(u.bppF-G.bppF,0));
-    tb.insertAdjacentHTML('beforeend',
-      `<tr><td><span class="unit-name">${u.name}</span></td>`+
-      `<td>${fN(u.total,2)}</td>`+
-      `<td>${fN(u.psa,2)}</td>`+
-      `<td>${fN(pc(u.psa,u.total),2)}%</td>`+
-      `<td>${u.kwh==null?'–':fN(u.kwh,2)}</td>`+
-      `<td>${u.bppF==null?'–':fN(u.bppF,0)}</td>`+
-      `<td>${u.bppN==null?'–':fN(u.bppN,2)}</td>`+
-      `<td>${sel}</td></tr>`);
-  });
-  el('unitDetailFoot').innerHTML =
-    `<tr class="total"><td>GABUNGAN</td>`+
-    `<td>${fN(G.total,2)}</td><td>${fN(G.psa,2)}</td><td>${fN(pc(G.psa,G.total),2)}%</td>`+
-    `<td>${fN(G.kwh,2)}</td><td>${fN(G.bppF,0)}</td><td>${fN(G.bppN,2)}</td><td>–</td></tr>`;
-})();
+      /* ---------- SPEEDOMETER KARTU SKOR ---------- */
+      const fPct = v => fN(v, 2) + '%';
+      function statusOf(p) {
+        if (p <= 90) return { k: 'ok', c: C.green, t: 'Hijau (≤90%)' };
+        if (p <= 110) return { k: 'warn', c: C.gold, t: 'Kuning (>90–110%)' };
+        return { k: 'bad', c: C.red, t: 'Merah (>110%)' };
+      }
+      function speedometer(label, amount, reference, basis, cls, colorOverride) {
+        const percent = pc(amount, reference);
+        const max = Math.max(100, Math.ceil(percent / 25) * 25);
+        const fraction = Math.max(0, Math.min(1, percent / max));
+        const angle = Math.PI + Math.PI * fraction;
+        const x = 80 + 52 * Math.cos(angle), y = 78 + 52 * Math.sin(angle);
+        const color = colorOverride || { teal: C.teal, gold: C.gold, green: C.green }[cls] || C.pln;
+        const ticks = [0, .25, .5, .75, 1].map(t => {
+          const a = Math.PI + Math.PI * t;
+          return `<line x1="${80 + 56 * Math.cos(a)}" y1="${78 + 56 * Math.sin(a)}" x2="${80 + 61 * Math.cos(a)}" y2="${78 + 61 * Math.sin(a)}" stroke="#8D9AAC" stroke-width="1"/>`;
+        }).join('');
+        return `<div class="card-gauge" data-amount="${amount}" data-reference="${reference}" data-percent="${percent}" data-max="${max}" data-angle="${angle * 180 / Math.PI}">
+    <svg viewBox="0 0 160 110" role="img" aria-label="Speedometer ${label}: ${fPct(percent)}, ${basis}">
+      <title>${label}: ${fPct(percent)}, ${basis}</title>
+      <path d="M16 78 A64 64 0 0 1 144 78" fill="none" stroke="#CED8E3" stroke-width="9" stroke-linecap="round"/>
+      <path d="M16 78 A64 64 0 0 1 144 78" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="${fraction > 0 ? 'round' : 'butt'}" pathLength="100" stroke-dasharray="${fraction * 100} 100"/>
+      ${ticks}<line class="gauge-needle" x1="80" y1="78" x2="${x}" y2="${y}" stroke="${C.pln}" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="80" cy="78" r="4.5" fill="${C.pln}"/>
+      <text x="8" y="96" font-size="10" fill="#6B7280">0%</text>
+      <text x="153" y="96" text-anchor="end" font-size="10" fill="#6B7280">${max}%</text>
+      <text x="80" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="${C.pln}">${fPct(percent)}</text>
+    </svg><div class="gauge-basis">${basis}</div></div>`;
+      }
 
-/* ---------- INIT SORTABLE TABLES ---------- */
-['unsurTable','ptlTable','monthlyTable','komponenTable','unitDetailTable'].forEach(id=>makeTableSortable(el(id)));
+      /* Acuan persentase setiap kartu skor */
+      const uBppFTer = U.filter(u => u.bppF != null).sort((a, b) => b.bppF - a.bppF)[0];
+      const uBppNTer = U.filter(u => u.bppN != null).sort((a, b) => b.bppN - a.bppN)[0];
+      const GAUGES = {
+        'ov-uns': { amount: TOT_UNS[4], reference: TOT_UNS[4], basis: 'Dari total unsur 2026' },
+        'ov-ptl': { amount: PTL[4], reference: TOT_UNS[4], basis: 'Dari total unsur 2026' },
+        'ov-peny': { amount: UNS.peny[4], reference: TOT_UNS[4], basis: 'Dari total unsur 2026' },
+        'ov-bppf': { amount: BM[2026][9], reference: BM[2025][9], basis: 'Dari BPP Okt 2025', status: true },
 
-/* ---------- RESTORE TAB ----------
-   Refresh halaman: kembali ke tab terakhir.
-   Membuka halaman baru: selalu mulai dari Overview. */
-(function restoreTab(){
-  const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
-  const isReload = nav.type === 'reload';
-  let saved = null;
-  try{
-    if(isReload) saved = sessionStorage.getItem(TAB_KEY);
-    else sessionStorage.removeItem(TAB_KEY);
-  }catch(e){}
-  activateTab(saved || 'rincian');
-})();
-</script>
-</body>
+        'un-tot': { amount: UD.total[0], reference: UD.total[0], basis: 'Dari total biaya gabungan' },
+        'un-psa': { amount: UD.psa[0], reference: UD.total[0], basis: 'Dari total biaya gabungan' },
+        'un-bppf': { amount: G.bppF, reference: uBppFTer.bppF, basis: 'Dari BPP Full PSA tertinggi (' + uBppFTer.name + ')' },
+        'un-bppn': { amount: G.bppN, reference: uBppNTer.bppN, basis: 'Dari BPP Non PSA tertinggi (' + uBppNTer.name + ')' }
+      };
+
+      document.querySelectorAll('.card[data-g]').forEach(card => {
+        const g = GAUGES[card.dataset.g];
+        const val = card.querySelector('.value'), lab = card.querySelector('.label');
+        if (!g || !val || !lab) return;
+        const cls = ['teal', 'gold', 'green'].find(c => card.classList.contains(c)) || '';
+        const st = g.status ? statusOf(pc(g.amount, g.reference)) : null;
+        if (st) {
+          card.classList.remove('teal', 'gold', 'green');
+          card.classList.add('st-' + st.k);
+        }
+        const score = document.createElement('div');
+        score.className = 'card-score';
+        card.insertBefore(score, val);
+        score.appendChild(val);
+        score.insertAdjacentHTML('beforeend', speedometer(lab.textContent, g.amount, g.reference, g.basis, cls, st && st.c));
+        if (st) card.insertAdjacentHTML('beforeend', `<div class="small"><b>Status: ${st.t}</b></div>`);
+      });
+
+      /* ---------- RESTORE TAB ----------
+         1. Refresh (F5, Ctrl+R, tombol reload): tetap di tab yang sedang tampil
+            (beserta posisi scroll-nya).
+         2. Buka file, kembali lewat tombol Back, atau jendela ditutup lalu dibuka
+            lagi: selalu mulai dari tab paling kiri, dari atas halaman.
+         3. Pindah tab: selalu tampil dari atas (lihat fromTop). */
+      const SCROLL_KEY = 'bppAnalysis.scrollY';
+      const firstTab = () => { const t = document.querySelector('.tab'); return t ? t.dataset.tab : null; };
+      function isReloadLoad() {
+        try {
+          const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+          if (nav && nav.type) return nav.type === 'reload';
+          if (performance.navigation) return performance.navigation.type === 1;   // fallback lama
+        } catch (e) { }
+        return false;
+      }
+      function resetToFirstTab() {
+        try { sessionStorage.removeItem(TAB_KEY); sessionStorage.removeItem(SCROLL_KEY); } catch (e) { }
+        activateTab(firstTab());
+        fromTop();
+      }
+      try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) { }
+
+      /* simpan posisi scroll tab yang sedang tampil */
+      let _scT = null;
+      function saveScroll() {
+        try { sessionStorage.setItem(SCROLL_KEY, String(window.scrollY || document.documentElement.scrollTop || 0)); } catch (e) { }
+      }
+      window.addEventListener('scroll', () => { clearTimeout(_scT); _scT = setTimeout(saveScroll, 150); }, { passive: true });
+      window.addEventListener('pagehide', saveScroll);
+
+      (function restoreTab() {
+        let saved = null, y = 0;
+        const reload = isReloadLoad();
+        try {
+          if (reload) {
+            saved = sessionStorage.getItem(TAB_KEY);
+            y = parseFloat(sessionStorage.getItem(SCROLL_KEY)) || 0;
+          } else {
+            sessionStorage.removeItem(TAB_KEY);
+            sessionStorage.removeItem(SCROLL_KEY);
+          }
+        } catch (e) { }
+        if (!(saved && activateTab(saved))) { activateTab(firstTab()); saved = null; y = 0; }
+        if (saved && y > 0) {
+          const go = () => window.scrollTo({ top: y, left: 0, behavior: 'auto' });
+          go(); requestAnimationFrame(go); setTimeout(go, 150); setTimeout(go, 500);
+        } else {
+          fromTop();
+        }
+      })();
+
+      /* Kembali lewat tombol Back/Forward (termasuk dari cache browser): mulai dari tab paling kiri */
+      window.addEventListener('pageshow', e => {
+        let t = null;
+        try { t = performance.getEntriesByType('navigation')[0]; } catch (_) { }
+        if (e.persisted || (t && t.type === 'back_forward')) resetToFirstTab();
+      });
+    </script>
+  </body>
 </html>
